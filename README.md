@@ -34,8 +34,12 @@ The language comes from the URL. It is remembered in `localStorage` under `fairn
 
 ## Linking strategies
 
-The thresholds page offers one independent threshold per group plus four “same …” strategies
-(decision thresholds, invitation rates, hit rates, accuracies).
+The thresholds page offers one independent threshold per group plus five “same …” strategies
+(decision thresholds, invitation rates, hit rates, accuracies, unsuitable-invitation rates).
+Both sliders start at **63/63**: the company invites 89 people, inside its target of 80–100 that
+the intro states and the page shows as a running total. From there the linked strategies spread
+the women's threshold from 55 (equal accuracies) to 65 (equal false positive rates). Keep the
+start inside the target range.
 Both sliders stay movable: with a “same …” strategy selected, whichever slider the learner moves
 is the one that counts and the other group's threshold follows (`linkThresholds` in
 `src/utils/calculateMetrics.js` searches the matching threshold in both directions). When several
@@ -47,10 +51,11 @@ the hint under the radio group explains the coupling.
 
 ## The quality brake
 
-There is no four-fifths / 4/5 check in this short version. Each group card shows the **number of
-unsuitable invitations** (`fp`, „Fehleinladungen“), i.e. applications above the threshold whose
-ground truth is “unsuitable”. Those counts are the quality brake: without them, inviting everyone
-would look perfectly fair — a 100 % invitation rate for both groups is not a good outcome.
+There is no four-fifths / 4/5 check in this short version. Each group card shows both kinds of error as counts: the
+**unsuitable invitations** (`fp`, „Fehleinladungen“) and the **suitable applicants not invited**
+(`fn`, „Geeignet, nicht eingeladen“). The first is the quality brake: without it, inviting everyone
+would look perfectly fair. The second is the counterweight: without it, very strict thresholds
+(few invitations, no unsuitable ones) look like the safe choice.
 
 ## Icon array and dot plots
 

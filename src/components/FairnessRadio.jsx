@@ -14,6 +14,7 @@ export function FairnessRadio({ value, onChange, label }) {
     { key: 'samePositiveRates', label: t('fairThresholds.samePositiveRates') },
     { key: 'sameTruePositiveRates', label: t('fairThresholds.sameTruePositiveRates') },
     { key: 'sameAccuracies', label: t('fairThresholds.sameAccuracies') },
+    { key: 'sameFalsePositiveRates', label: t('fairThresholds.sameFalsePositiveRates') },
   ]
 
   return (

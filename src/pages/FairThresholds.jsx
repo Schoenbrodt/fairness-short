@@ -27,25 +27,30 @@ import { Notes, NotesActions } from '../components/Notes'
 import { TaskBox } from '../components/TaskBox'
 import { ThresholdSlider } from '../components/ThresholdSlider'
 
+// At 63/63 the company invites 89 people, inside its target of 80–100 (intro text), and
+// the linked strategies spread the women's threshold from 55 to 65. Keep the start inside the
+// target range, otherwise the first comparison is made with an invitation count nobody wants.
+const START_THRESHOLD = 63
+
 const metricDefinitions = [
-  'measures.defPositiveRate',
-  'measures.defTruePositiveRate',
   'measures.defAccuracy',
-  'measures.defFalseHires',
 ]
 
 function GroupMetrics({ metrics, lang }) {
   const { t } = useTranslation()
 
   const items = [
-    { label: 'common.positiveRate', value: metrics.positiveRate },
-    { label: 'common.truePositiveRate', value: metrics.truePositiveRate },
-    { label: 'common.accuracy', value: metrics.accuracy },
+    { label: 'common.invitations', value: metrics.tp + metrics.fp },
+    { label: 'common.correctInvitations', value: metrics.tp },
+    // The two kinds of error side by side: inviting unsuitable people and missing suitable
+    // ones. Showing only the first pushes learners towards very strict thresholds.
+    { label: 'common.falseHires', value: metrics.fp, isError: true },
+    { label: 'common.missedSuitable', value: metrics.fn, isError: true },
   ]
 
   return (
     <Box sx={{ my: 2 }}>
-      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 2 }}>
         {items.map((item) => (
           <Box
             key={item.label}
@@ -54,17 +59,21 @@ function GroupMetrics({ metrics, lang }) {
             <Typography variant="caption" color="text.secondary">
               {t(item.label)}
             </Typography>
-            <Typography variant="h5" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
-              {formatPercent(item.value, lang)}
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                lineHeight: 1.2,
+                color: item.isError && item.value > 0 ? 'error.main' : undefined,
+              }}
+            >
+              {item.value}
             </Typography>
           </Box>
         ))}
       </Box>
-      <Typography
-        variant="body2"
-        sx={{ mt: 1.5, color: metrics.fp > 0 ? 'error.main' : 'text.secondary' }}
-      >
-        {t('common.falseHires')}: <strong>{metrics.fp}</strong>
+      <Typography variant="body2" sx={{ mt: 1.5, color: 'text.secondary' }}>
+        {t('common.accuracy')}: <strong>{formatPercent(metrics.accuracy, lang)}</strong>
       </Typography>
     </Box>
   )
@@ -74,8 +83,8 @@ export default function FairThresholds() {
   const { t, i18n } = useTranslation()
   const [rawData, setRawData] = useState(null)
   const [strategy, setStrategy] = useState('independent')
-  const [thresholdPink, setThresholdPink] = useState(70)
-  const [thresholdGreen, setThresholdGreen] = useState(70)
+  const [thresholdPink, setThresholdPink] = useState(START_THRESHOLD)
+  const [thresholdGreen, setThresholdGreen] = useState(START_THRESHOLD)
   const [linkExact, setLinkExact] = useState(true)
   const [view, setView] = useState('icons')
 
@@ -142,8 +151,8 @@ export default function FairThresholds() {
 
   const reset = () => {
     setStrategy('independent')
-    setThresholdPink(70)
-    setThresholdGreen(70)
+    setThresholdPink(START_THRESHOLD)
+    setThresholdGreen(START_THRESHOLD)
     setLinkExact(true)
   }
 
@@ -160,7 +169,12 @@ export default function FairThresholds() {
   const unsuitableLabel = getOutcomeLabel('unsuitable', lang)
   const suitableLabel = getOutcomeLabel('suitable', lang)
   const showApproximation =
-    ['samePositiveRates', 'sameTruePositiveRates', 'sameAccuracies'].includes(strategy) && !linkExact
+    [
+      'samePositiveRates',
+      'sameTruePositiveRates',
+      'sameAccuracies',
+      'sameFalsePositiveRates',
+    ].includes(strategy) && !linkExact
 
   // One entry per group: the slider card and whichever view is active read from it.
   const groups = [
@@ -242,6 +256,15 @@ export default function FairThresholds() {
         ))}
 
         <Box sx={{ gridColumn: { md: '1 / -1' }, order: 0, mt: { xs: 0, md: 3 } }}>
+          {/* The company's target from the intro: learners must keep the total in view,
+              otherwise every strategy can be "fixed" by inviting more or fewer people. */}
+          <Typography variant="body1" sx={{ mb: 2 }}>
+            {t('fairThresholds.totalInvitations')}:{' '}
+            <strong>{metricsPink.tp + metricsPink.fp + metricsGreen.tp + metricsGreen.fp}</strong>{' '}
+            <Box component="span" sx={{ color: 'text.secondary' }}>
+              ({t('fairThresholds.totalTarget')})
+            </Box>
+          </Typography>
           <Box
             sx={{
               display: 'flex',

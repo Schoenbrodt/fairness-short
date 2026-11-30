@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import Papa from 'papaparse'
 
 import { calculateMetrics } from './calculateMetrics.js'
-import { classify, countClasses, sortByClass } from './classify.js'
+import { classify, countClasses, layoutIcons, sortByClass } from './classify.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const csv = fs.readFileSync(path.join(here, '../../public/data/distribution.csv'), 'utf8')
@@ -52,7 +52,7 @@ test('groups figures by class: TP, FP, FN, TN', () => {
 
   assert.deepEqual(
     sortByClass(rows, 70).map((row) => row.id),
-    ['tp1', 'tp2', 'fp1', 'fn1', 'tn1']
+    ['tp1', 'tp2', 'fn1', 'fp1', 'tn1']
   )
   assert.deepEqual(
     rows.map((row) => row.id),
@@ -72,4 +72,34 @@ test('keeps the input order within a class', () => {
     sortByClass(rows, 70).map((row) => row.id),
     ['tp1', 'tn1', 'tn2']
   )
+})
+
+test('an unsuitable invitation fills a figure in the unsuitable block', () => {
+  for (const group of ['pinkville', 'greenfield']) {
+    const rows = rowsOf(group)
+    for (const columns of [20, 12]) {
+      const reference = layoutIcons(rows, 100, columns)
+      for (const threshold of [10, 40, 55, 70, 85, 100]) {
+        const layout = layoutIcons(rows, threshold, columns)
+        // Positions and blocks are identical for every threshold.
+        assert.deepEqual(
+          layout.map(({ block, gridRow, gridColumn }) => [block, gridRow, gridColumn]),
+          reference.map(({ block, gridRow, gridColumn }) => [block, gridRow, gridColumn])
+        )
+        for (const item of layout) {
+          assert.equal(item.block === 1, item.row.outcome === 'unsuitable')
+        }
+        // The unsuitable block starts on a fresh row.
+        const lastSuitableRow = Math.max(...layout.filter((i) => i.block === 0).map((i) => i.gridRow))
+        const firstUnsuitable = layout.find((i) => i.block === 1)
+        assert.equal(firstUnsuitable.gridRow, lastSuitableRow + 1)
+        assert.equal(firstUnsuitable.gridColumn, 0)
+        // Within the unsuitable block the FP figures are the first ones.
+        const unsuitable = layout.filter((i) => i.block === 1)
+        const fp = countClasses(rows, threshold).fp
+        assert.ok(unsuitable.slice(0, fp).every((i) => i.cls === 'fp'))
+        assert.ok(unsuitable.slice(fp).every((i) => i.cls === 'tn'))
+      }
+    }
+  }
 })

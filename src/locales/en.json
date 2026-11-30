@@ -23,7 +23,10 @@
     "accuracy": "Accuracy",
     "positiveRate": "Invitation rate",
     "truePositiveRate": "Hit rate",
+    "invitations": "Number of invitations",
+    "correctInvitations": "Number of correct invitations",
     "falseHires": "Unsuitable invitations",
+    "missedSuitable": "Suitable, not invited",
     "previous": "Previous",
     "next": "Next"
   },
@@ -34,7 +37,7 @@
   "intro": {
     "title": "Fairness in Hiring",
     "lede": "Should an algorithm decide who is invited to an interview?",
-    "p1": "A company uses a model that gives every application a suitability score. You are the fairness advisor and set the score from which applicants are invited — separately for the two groups or jointly.",
+    "p1": "A company uses a model that gives every application a suitability score. The company wants to invite 80–100 people to an interview in total. You are the fairness advisor and set the score from which applicants are invited — separately for the two groups or jointly.",
     "note": "All people are fictional.",
     "scoreTitle": "Suitability score and decision threshold",
     "scoreText": "Score ≥ threshold → invitation. Score < threshold → no invitation."
@@ -42,12 +45,12 @@
   "twoPopulations": {
     "title": "What is in the data?",
     "intro1": "200 women and 200 men apply. Each group has exactly 100 suitable applicants.",
-    "intro2": "The model assigns scores from 0 to 100. It learned from past hiring decisions in which men were favoured. Men therefore receive higher scores on average.",
+    "intro2": "The model assigns scores from 0 to 100. It learned from past hiring decisions in which men were favoured. Suitable men therefore receive higher scores on average than suitable women. In addition, the model has seen only few hired women: for women, it separates suitable from unsuitable applicants less well.",
     "knownOutcomesTitle": "Simplification",
     "knownOutcomes": "For our data, suitability is known. In reality, it is often only known for people who were hired.",
     "yAxis": "Number of people",
     "taskALabel": "Task 1: Compare",
-    "taskA": "At which scores are the suitable men, and at which the suitable women? What strikes you?",
+    "taskA": "At which scores are the suitable applicants, and at which the unsuitable ones? Compare men and women. What do you notice?",
     "taskBLabel": "Task 2: Predict",
     "taskB": "Both groups get the threshold 60. Who is invited more often? Are suitable people invited equally often in both groups? Estimate and take notes. You can check on the next page."
   },
@@ -62,22 +65,25 @@
     "confusionHint": "In the confusion matrix, the rows are actual suitability and the columns are the model's prediction.",
     "strategyQuestion": "How should the two thresholds be chosen?",
     "strategyTitle": "Strategy",
-    "strategyHint": "The four “Same …” strategies couple both sliders: move one and the other follows automatically. With “Independent thresholds for both groups”, you set them yourself.",
-    "approximateHint": "Scores are discrete. “Same invitation rates”, “same hit rates” and “same accuracies” can therefore often only be approximated.",
+    "strategyHint": "The five “Same …” strategies couple both sliders: move one and the other follows automatically. With “Independent thresholds for both groups”, you set them yourself.",
+    "approximateHint": "Scores are discrete. “Same positive rates”, “same true positive rates”, “same accuracies” and “same false positive rates” can therefore often only be approximated.",
     "independent": "Independent thresholds for both groups",
     "sameThresholds": "Same decision thresholds",
-    "samePositiveRates": "Same invitation rates",
-    "sameTruePositiveRates": "Same hit rates",
+    "samePositiveRates": "Same positive rates",
+    "sameTruePositiveRates": "Same true positive rates",
     "sameAccuracies": "Same accuracies",
+    "sameFalsePositiveRates": "Same false positive rates",
     "thresholdPinkville": "Decision threshold for men",
     "thresholdGreenfield": "Decision threshold for women",
-    "reset": "Reset to 70/70",
+    "reset": "Reset to 63/63",
+    "totalTarget": "company target: 80–100",
+    "totalInvitations": "Invited in total",
     "task1Label": "Task 1: Explore",
-    "task1": "Try the four strategies one after another. What happens to the invitation rates and hit rates of the two groups?",
+    "task1": "Try the six strategies one after another. What happens to the positive rates and true positive rates of the two groups?",
     "task2Label": "Task 2: Decide",
-    "task2": "Which thresholds do you choose? Explain in one sentence.",
+    "task2": "Which thresholds do you choose if 80–100 people in total are to be invited? Explain in a few sentences.",
     "task3Label": "Task 3: Evaluate",
-    "task3": "Is your choice fair? Which metric mattered more to you, and who is disadvantaged by it?"
+    "task3": "Is your choice fair? Who benefits, and who is disadvantaged: suitable women, suitable men or the company?"
   },
   "about": {
     "title": "About This Learning Activity",
@@ -106,10 +112,7 @@
     "adaptationNote": "This short version adapts the idea to hiring. The study itself examines fairness in credit scoring."
   },
   "measures": {
-    "defPositiveRate": "<b>Invitation rate:</b> Share of applications that receive an interview invitation.",
-    "defTruePositiveRate": "<b>Hit rate:</b> Share of suitable applicants who receive an interview invitation.",
-    "defAccuracy": "<b>Accuracy:</b> Share of applications that are classified correctly – invited or not invited.",
-    "defFalseHires": "<b>Unsuitable invitations:</b> Number of unsuitable applicants who receive an interview invitation."
+    "defAccuracy": "<b>Accuracy:</b> Share of applications that are classified correctly – invited or not invited."
   },
   "iconArray": {
     "hint": "Each figure is one application.",

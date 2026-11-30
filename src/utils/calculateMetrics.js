@@ -2,7 +2,7 @@ export const SUITABLE = 'suitable'
 export const UNSUITABLE = 'unsuitable'
 
 /**
- * Counts the four confusion-matrix cells and derives the four teaching metrics.
+ * Counts the four confusion-matrix cells and derives the teaching metrics.
  * `group` is a canonical group key (`pinkville` / `greenfield`) or `null` for all rows.
  */
 export function calculateMetrics(data, group = null, threshold = 50) {
@@ -39,6 +39,7 @@ export function calculateMetrics(data, group = null, threshold = 50) {
     accuracy: percent(tp + tn, total),
     positiveRate: percent(tp + fp, total),
     truePositiveRate: percent(tp, tp + fn),
+    falsePositiveRate: percent(fp, fp + tn),
   }
 }
 
@@ -85,6 +86,7 @@ const METRIC_BY_STRATEGY = {
   samePositiveRates: 'positiveRate',
   sameTruePositiveRates: 'truePositiveRate',
   sameAccuracies: 'accuracy',
+  sameFalsePositiveRates: 'falsePositiveRate',
 }
 
 /**

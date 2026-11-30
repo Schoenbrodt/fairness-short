@@ -8,12 +8,22 @@ automated hiring. It keeps two pages of the larger app:
 1. **Entry and data** (`/:lang`, one page) — the guiding question, the decision rule and the
    suitability-score distributions of female (`greenfield`) and male (`pinkville`) applicants.
    The UI labels them “Frauen” / “Männer” (English “Women” / “Men”); the town names are gone. Men
-   are the favoured group: their scores are higher on average, reflecting biased past hiring
-   decisions. The framing and the data share one page on purpose: the rule is needed to read the
+   are the favoured group: suitable men score higher than suitable women (mean 63 vs 57),
+   reflecting biased past hiring decisions. In addition the score separates suitable from
+   unsuitable applicants much worse for women (unsuitable mean 49 vs 47 for men; best accuracy
+   66 % vs 79 %): the model has seen few hired women. This second property is what makes the
+   strategies diverge at a realistic number of invitations; with well separated women's scores
+   (the old data, unsuitable mean 33) or a pure shift of the men's distribution, “same positive
+   rates”, “same true positive rates” and “same accuracies” collapse to the same thresholds. The framing and the data share one page on purpose: the rule is needed to read the
    data, and a separate cover page cost one screen of navigation for five lines of text.
-2. **Fair hiring thresholds** (`/:lang/thresholds`) — two sliders, four linking strategies (same decision
-   thresholds, same invitation rates, same hit rates, same accuracies), invitation rate, hit rate,
-   accuracy and unsuitable invitations on each slider card. Both sliders stay movable: under a
+2. **Fair hiring thresholds** (`/:lang/thresholds`) — two sliders, five linking strategies (same decision
+   thresholds, same invitation rates, same hit rates, same accuracies, same unsuitable-invitation
+   rates), and on each slider card a 2 × 2 grid with the number of invitations (`tp + fp`), the
+   number of correct invitations (`tp`), the unsuitable invitations (`fp`) and the suitable
+   applicants not invited (`fn`), with accuracy in a line below. Both sliders start at 63/63
+   (`START_THRESHOLD`), inside the company's target of 80–100 invitations in total, which the
+   intro states and the page shows above the view switch. The cards show absolute counts on purpose; the rates remain the targets of
+   the „Gleiche …“ strategies. Both sliders stay movable: under a
    “same …” strategy the slider the learner moves drives the other group, so neither group is
    subordinate (do not re-disable the women's slider). Below the cards a
    `ToggleButtonGroup` switches between the icon array (default) and the dot plots; the metrics
@@ -23,7 +33,9 @@ automated hiring. It keeps two pages of the larger app:
 The underlying teaching activity is about credit scoring; this app uses a hiring story. The
 threshold decides who is **invited to an interview**, not who is hired. The short version
 deliberately has no monetary value. The quality brake is the number of unsuitable invitations
-(`fp`, „Fehleinladungen“), shown on each group card.
+(`fp`, „Fehleinladungen“); its counterweight is the number of suitable applicants not invited
+(`fn`, „Geeignet, nicht eingeladen“). Both are shown on each group card, so neither inviting
+everyone nor inviting almost nobody looks like a safe choice.
 
 The app is German and English, runs entirely in the browser, and stores only the language
 choice and the learner's notes in `localStorage`. Do not reintroduce the other chapters, the
@@ -84,7 +96,11 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
 - `src/components/IconArray.jsx` — one SVG with a `<symbol>` reused 200 times per group, so no
   `ResizeObserver` is needed; the fixed `viewBox` scales with the container. The grid has 20
   columns on desktop and 12 below the `sm` breakpoint, so phones get bigger figures. Figures are
-  grouped into the four confusion-matrix blocks TP, FP, FN, TN and the score plays no role. Hue
+  grouped into two fixed blocks: suitable (TP, then FN) on top and unsuitable (FP, then TN)
+  below, starting on a fresh row after a half-cell gap (`layoutIcons` in `utils/classify.js`). The
+  block sizes do not depend on the threshold, so an unsuitable invitation fills a grey figure in
+  the lower block; do not go back to one flowing TP, FP, FN, TN sequence, where figures jumped
+  between rows. The score plays no role. Hue
   encodes
   suitability (group colour = suitable, grey = unsuitable), fill encodes the invitation (filled =
   invited, outline = not invited): TP filled group colour, FN group-colour outline, FP filled
@@ -95,7 +111,7 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
 - `src/utils/classify.js` — pure `classify`, `countClasses`, `sortByClass` for the icon array.
   Keep it free of React and i18n; `countClasses` must stay equal to the confusion matrix.
 - `src/utils/calculateMetrics.js` — pure metrics. It takes the canonical `group` key and
-  returns `tp`, `fp`, `fn`, `tn`, `total`, `accuracy`, `positiveRate` and `truePositiveRate`.
+  returns `tp`, `fp`, `fn`, `tn`, `total`, `accuracy`, `positiveRate`, `truePositiveRate` and `falsePositiveRate`.
   Keep it free of React and i18n.
 - `findThresholdForMetric` in the same module — searches thresholds in `[min, max]`
   (default `[10, 100]`) and returns `{ threshold, exact, metricValue }`. Ties go to the threshold
@@ -107,7 +123,8 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   per-group `fp` count.
 - `src/lang.js` / `src/i18n.js` — the URL is the source of truth for the language. Do not
   hardcode `lng`; keep `<html lang>` and `document.title` in sync.
-- `public/data/distribution.csv` — the only dataset. Keep the CSV schema stable.
+- `public/data/distribution.csv` — the only dataset. Keep the CSV schema stable. Scores lie on
+  the grid `i * (100 / 99)`; the women's unsuitable scores were shifted up by 16 grid steps.
 
 ## Data and text conventions
 

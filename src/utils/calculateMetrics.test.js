@@ -33,6 +33,7 @@ function pick(metrics) {
     accuracy: metrics.accuracy,
     positiveRate: metrics.positiveRate,
     truePositiveRate: metrics.truePositiveRate,
+    falsePositiveRate: metrics.falsePositiveRate,
   }
 }
 
@@ -59,17 +60,19 @@ test('calculates the confusion matrix and metrics at threshold 70', () => {
     accuracy: 61,
     positiveRate: 12,
     truePositiveRate: 23,
+    falsePositiveRate: 1,
   })
 
   assert.deepEqual(pick(calculateMetrics(data, 'greenfield', 70)), {
     tp: 9,
-    fp: 0,
+    fp: 1,
     fn: 91,
-    tn: 100,
+    tn: 99,
     total: 200,
     accuracy: 54,
-    positiveRate: 4,
+    positiveRate: 5,
     truePositiveRate: 9,
+    falsePositiveRate: 1,
   })
 })
 
@@ -93,6 +96,7 @@ test('an empty group returns zeroes rather than NaN', () => {
     accuracy: 0,
     positiveRate: 0,
     truePositiveRate: 0,
+    falsePositiveRate: 0,
   })
 })
 
@@ -100,22 +104,23 @@ test('finds the closest threshold and reports that it is approximate', () => {
   const result = findThresholdForMetric(data, 'greenfield', 'positiveRate', 35, {
     reference: 60,
   })
-  assert.deepEqual(result, { threshold: 53, exact: false, metricValue: 34 })
+  assert.deepEqual(result, { threshold: 57, exact: false, metricValue: 36 })
   assert.ok(result.threshold >= 10 && result.threshold <= 100)
 })
 
 test('breaks ties by the reference threshold, then by the higher threshold', () => {
+  // Women reach a 2 % invitation rate at both 73 and 74.
   assert.equal(
-    findThresholdForMetric(data, 'greenfield', 'positiveRate', 35, { reference: 52 }).threshold,
-    52
+    findThresholdForMetric(data, 'greenfield', 'positiveRate', 2, { reference: 73 }).threshold,
+    73
   )
   assert.equal(
-    findThresholdForMetric(data, 'greenfield', 'positiveRate', 35, { reference: 60 }).threshold,
-    53
+    findThresholdForMetric(data, 'greenfield', 'positiveRate', 2, { reference: 60 }).threshold,
+    73
   )
   assert.equal(
-    findThresholdForMetric(data, 'greenfield', 'positiveRate', 35, { reference: null }).threshold,
-    53
+    findThresholdForMetric(data, 'greenfield', 'positiveRate', 2, { reference: null }).threshold,
+    74
   )
 })
 
@@ -167,7 +172,7 @@ test('adds display labels without changing the canonical keys', () => {
 test('links both directions: the moved slider drives the other group', () => {
   const forward = linkThresholds(data, 'samePositiveRates', 'pinkville', 70)
   assert.equal(forward.targetGroup, 'greenfield')
-  assert.equal(forward.threshold, 64)
+  assert.equal(forward.threshold, 65)
 
   const backward = linkThresholds(data, 'samePositiveRates', 'greenfield', forward.threshold)
   assert.equal(backward.targetGroup, 'pinkville')
@@ -212,11 +217,28 @@ test('sameAccuracies links by accuracy in both directions', () => {
 })
 
 test('tie-break prefers the threshold near the slider that was moved', () => {
-  // Women at 56 reach 77 % accuracy; the men's thresholds 50, 51 and 59 reach it as well.
+  // Women at 56 reach 65 % accuracy; the men reach it at 43 and at 67. 67 is closer to 56.
   const link = linkThresholds(data, 'sameAccuracies', 'greenfield', 56)
-  assert.equal(link.threshold, 59)
+  assert.equal(link.threshold, 67)
   assert.equal(
     calculateMetrics(data, 'pinkville', link.threshold).accuracy,
     calculateMetrics(data, 'greenfield', 56).accuracy
   )
+})
+
+test('sameFalsePositiveRates links by the rate of unsuitable invitations in both directions', () => {
+  // Men at 63: 5 of 100 unsuitable men are invited. Women reach exactly 5 at 65.
+  const forward = linkThresholds(data, 'sameFalsePositiveRates', 'pinkville', 63)
+  assert.equal(forward.targetGroup, 'greenfield')
+  assert.equal(forward.threshold, 65)
+  assert.equal(forward.metricValue, 5)
+  assert.equal(forward.exact, true)
+
+  for (const start of [45, 50, 57, 60]) {
+    const link = linkThresholds(data, 'sameFalsePositiveRates', 'greenfield', start)
+    const source = calculateMetrics(data, 'greenfield', start)
+    const target = calculateMetrics(data, 'pinkville', link.threshold)
+    assert.equal(link.targetGroup, 'pinkville')
+    assert.ok(Math.abs(target.falsePositiveRate - source.falsePositiveRate) <= 1)
+  }
 })

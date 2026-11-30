@@ -4,19 +4,23 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
-import { classify, countClasses, sortByClass } from '../utils/classify'
+import { countClasses, layoutIcons } from '../utils/classify'
 import { UNSUITABLE_COLOR } from '../palette'
 
 const WIDE_COLUMNS = 20
 const NARROW_COLUMNS = 12
 const CELL = 24
 const ICON = 20
+// Vertical gap between the suitable block and the unsuitable block.
+const BLOCK_GAP = CELL / 2
 
 /**
- * One figure per application, grouped into the four confusion-matrix blocks:
- * TP, FP, FN, TN. The score plays no role. Hue encodes suitability (group
- * colour = suitable, grey = unsuitable), fill encodes the invitation: filled =
- * invited, outline = not invited. The fill/outline contrast carries the
+ * One figure per application in two fixed blocks: suitable applications on top
+ * (TP, then FN), unsuitable ones below on a fresh row (FP, then TN). The blocks do
+ * not change size with the threshold, so an unsuitable invitation fills a grey
+ * figure in the lower block instead of pushing figures around. The score plays
+ * no role. Hue encodes suitability (group colour = suitable, grey = unsuitable),
+ * fill encodes the invitation: filled = invited, outline = not invited. The fill/outline contrast carries the
  * invitation independently of hue; grey is clearly lighter than lilac and only
  * a little lighter than green, so in greyscale the legend carries the counts.
  * Counts are printed below the grid because nobody counts 77 figures.
@@ -32,10 +36,13 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
   const rawId = useId()
   const symbolId = `person-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
 
-  const sorted = useMemo(() => sortByClass(rows, threshold), [rows, threshold])
+  const layout = useMemo(
+    () => layoutIcons(rows, threshold, columns),
+    [rows, threshold, columns]
+  )
   const counts = useMemo(() => countClasses(rows, threshold), [rows, threshold])
 
-  const total = sorted.length
+  const total = layout.length
   if (total === 0) return null
 
   const iconStyles = {
@@ -52,15 +59,17 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
     tn: { border: `1.5px solid ${UNSUITABLE_COLOR}` },
   }
 
-  const rowCount = Math.ceil(total / columns)
+  const rowCount = layout.reduce((max, item) => Math.max(max, item.gridRow + 1), 0)
+  const hasGap = layout.some((item) => item.block === 0) && layout.some((item) => item.block === 1)
+  const height = rowCount * CELL + (hasGap ? BLOCK_GAP : 0)
 
   const legend = [
     [
       { key: 'tp', label: 'iconArray.legendTp', count: counts.tp },
-      { key: 'fp', label: 'iconArray.legendFp', count: counts.fp },
+      { key: 'fn', label: 'iconArray.legendFn', count: counts.fn },
     ],
     [
-      { key: 'fn', label: 'iconArray.legendFn', count: counts.fn },
+      { key: 'fp', label: 'iconArray.legendFp', count: counts.fp },
       { key: 'tn', label: 'iconArray.legendTn', count: counts.tn },
     ],
   ]
@@ -68,7 +77,7 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
   return (
     <Box>
       <svg
-        viewBox={`0 0 ${columns * CELL} ${rowCount * CELL}`}
+        viewBox={`0 0 ${columns * CELL} ${height}`}
         role="img"
         aria-label={t('iconArray.ariaLabel', {
           group: groupLabel,
@@ -86,15 +95,15 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
             <path d="M4.2 21.5c0-4.3 3.5-7.8 7.8-7.8s7.8 3.5 7.8 7.8z" />
           </symbol>
         </defs>
-        {sorted.map((row, index) => (
+        {layout.map((item, index) => (
           <use
             key={index}
             href={`#${symbolId}`}
-            x={(index % columns) * CELL + (CELL - ICON) / 2}
-            y={Math.floor(index / columns) * CELL + (CELL - ICON) / 2}
+            x={item.gridColumn * CELL + (CELL - ICON) / 2}
+            y={item.gridRow * CELL + (item.block === 1 ? BLOCK_GAP : 0) + (CELL - ICON) / 2}
             width={ICON}
             height={ICON}
-            {...iconStyles[classify(row.score, row.outcome, threshold)]}
+            {...iconStyles[item.cls]}
           />
         ))}
       </svg>
