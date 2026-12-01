@@ -65,9 +65,13 @@ export function FairnessRadio({ value, onChange, label }) {
                 </Typography>
                 {/* Plain-language reading of the strategy: with two groups of the same size
                     (and 100 suitable / 100 unsuitable each) a rate is the same as a count. */}
-                <Typography variant="caption" color="text.secondary" component="span">
-                  {opt.hint}
-                </Typography>
+                {/* Hints come from our own locale files and may carry <i> for emphasis. */}
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  component="span"
+                  dangerouslySetInnerHTML={{ __html: opt.hint }}
+                />
               </Box>
             }
             sx={{ alignItems: 'flex-start', mb: 1 }}

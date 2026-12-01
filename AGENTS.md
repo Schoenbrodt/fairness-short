@@ -24,7 +24,8 @@ automated hiring. It keeps two pages of the larger app:
    accuracy below. The errors (`fp`, `fn`) are red when > 0. Do not repeat these counts on the
    slider cards, in the icon-array legend or in a separate confusion matrix. Both sliders start at 63/63
    (`START_THRESHOLD`), inside the company's target of 80–100 invitations in total, which the
-   intro states and the page shows above the view switch. Page order: title, the rule as one line (page 1 tells the story; do
+   intro states and the page shows above the view switch (green with a tick inside the
+   target, amber with a warning sign outside; this colours the company goal, never a fairness metric). Page order: title, the rule as one line (page 1 tells the story; do
    not repeat it), strategy card
    (each option carries a plain-language hint, e.g. „Gleiche Positivraten“ = equally many
    invitations), slider cards, total banner, icon array / dot plots, tasks. Keep the strategy above the sliders: it decides how they behave. The page shows

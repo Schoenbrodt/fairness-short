@@ -10,6 +10,9 @@ import Paper from '@mui/material/Paper'
 import ToggleButton from '@mui/material/ToggleButton'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import Typography from '@mui/material/Typography'
+import { alpha } from '@mui/material/styles'
+import CheckCircleIcon from '@mui/icons-material/CheckCircle'
+import WarningAmberIcon from '@mui/icons-material/WarningAmber'
 import { loadCsv } from '../utils/loadData'
 import { getDisplayData, getOutcomeLabel } from '../utils/translateData'
 import { calculateMetrics, linkThresholds } from '../utils/calculateMetrics'
@@ -224,8 +227,8 @@ export default function FairThresholds() {
         <Box sx={{ gridColumn: { md: '1 / -1' }, order: { xs: 3, md: 0 }, mt: { xs: 0, md: 3 } }}>
           {/* The company's target from the intro: learners must keep the total in view,
               otherwise every strategy can be "fixed" by inviting more or fewer people.
-              The status is plain text on purpose: it is the company's goal, not a fairness
-              verdict, so there is no traffic-light colour. */}
+              Green inside the target, amber outside. This colours the company's goal only;
+              it is not a fairness verdict, so no fairness metric gets such a colour. */}
           <Paper
             variant="outlined"
             sx={{
@@ -234,19 +237,33 @@ export default function FairThresholds() {
               mb: 3,
               display: 'flex',
               flexWrap: 'wrap',
-              alignItems: 'baseline',
+              alignItems: 'center',
               columnGap: 1.5,
               rowGap: 0.5,
+              borderWidth: 2,
+              borderColor: totalInTarget ? 'success.main' : 'warning.main',
+              bgcolor: (theme) =>
+                alpha(totalInTarget ? theme.palette.success.main : theme.palette.warning.main, 0.08),
             }}
           >
+            {totalInTarget ? (
+              <CheckCircleIcon sx={{ color: 'success.main' }} aria-hidden />
+            ) : (
+              <WarningAmberIcon sx={{ color: 'warning.main' }} aria-hidden />
+            )}
             <Typography variant="h6" component="p" sx={{ m: 0 }}>
               {t('fairThresholds.totalInvitations')}: <strong>{totalInvited}</strong>
             </Typography>
             <Typography variant="body1" color="text.secondary">
               {t('fairThresholds.totalTarget')} ·{' '}
-              {totalInTarget
-                ? t('fairThresholds.totalInside')
-                : t('fairThresholds.totalOutside')}
+              <Box
+                component="strong"
+                sx={{ color: totalInTarget ? 'success.dark' : 'warning.dark' }}
+              >
+                {totalInTarget
+                  ? t('fairThresholds.totalInside')
+                  : t('fairThresholds.totalOutside')}
+              </Box>
             </Typography>
           </Paper>
           <Box
