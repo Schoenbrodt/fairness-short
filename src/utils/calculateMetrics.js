@@ -44,6 +44,16 @@ export function calculateMetrics(data, group = null, threshold = 50) {
 }
 
 /**
+ * Accuracy over both groups together, each with its own threshold: the share of all
+ * applications judged correctly. Takes two results of `calculateMetrics` and rounds like it.
+ */
+export function overallAccuracy(a, b) {
+  const correct = a.tp + a.tn + b.tp + b.tn
+  const total = a.total + b.total
+  return Math.round((correct / (total + 1e-9)) * 100)
+}
+
+/**
  * Finds the threshold in [min, max] whose `metric` is closest to `target`.
  *
  * Ties are broken by the distance to `reference` (usually the other group's threshold),

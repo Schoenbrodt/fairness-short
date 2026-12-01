@@ -5,7 +5,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Papa from 'papaparse'
 
-import { calculateMetrics, findThresholdForMetric, linkThresholds } from './calculateMetrics.js'
+import {
+  calculateMetrics,
+  findThresholdForMetric,
+  linkThresholds,
+  overallAccuracy,
+} from './calculateMetrics.js'
 import { getDisplayData, getGroupLabel, getOutcomeLabel } from './translateData.js'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -241,4 +246,17 @@ test('sameFalsePositiveRates links by the rate of unsuitable invitations in both
     assert.equal(link.targetGroup, 'pinkville')
     assert.ok(Math.abs(target.falsePositiveRate - source.falsePositiveRate) <= 1)
   }
+})
+
+test('overall accuracy pools both groups, each with its own threshold', () => {
+  // 63/63: men 50 TP + 95 TN, women 26 TP + 92 TN = 263 of 400 → 66 %.
+  const men = calculateMetrics(data, 'pinkville', 63)
+  const women = calculateMetrics(data, 'greenfield', 63)
+  assert.equal(overallAccuracy(men, women), 66)
+  // Different thresholds: 60/64 → (62 + 91 + 23 + 94) / 400 = 67.5 % → 67 %: halves round
+  // down, like every percentage in calculateMetrics.
+  assert.equal(
+    overallAccuracy(calculateMetrics(data, 'pinkville', 60), calculateMetrics(data, 'greenfield', 64)),
+    67
+  )
 })

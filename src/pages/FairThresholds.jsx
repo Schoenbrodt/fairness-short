@@ -15,7 +15,8 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle'
 import WarningAmberIcon from '@mui/icons-material/WarningAmber'
 import { loadCsv } from '../utils/loadData'
 import { getDisplayData, getOutcomeLabel } from '../utils/translateData'
-import { calculateMetrics, linkThresholds } from '../utils/calculateMetrics'
+import { calculateMetrics, linkThresholds, overallAccuracy } from '../utils/calculateMetrics'
+import { formatPercent } from '../utils/format'
 import { GROUP_COLORS } from '../palette'
 import { MirroredDotPlot } from '../components/MirroredDotPlot'
 import { ClassSummary } from '../components/ClassSummary'
@@ -121,6 +122,7 @@ export default function FairThresholds() {
   const suitableLabel = getOutcomeLabel('suitable', lang)
   const totalInvited = metricsPink.tp + metricsPink.fp + metricsGreen.tp + metricsGreen.fp
   const totalInTarget = totalInvited >= 80 && totalInvited <= 100
+  const totalAccuracy = overallAccuracy(metricsPink, metricsGreen)
   const showApproximation =
     [
       'samePositiveRates',
@@ -264,6 +266,11 @@ export default function FairThresholds() {
                   ? t('fairThresholds.totalInside')
                   : t('fairThresholds.totalOutside')}
               </Box>
+            </Typography>
+            {/* Overall accuracy of both groups together: neutral text, it is not part of the
+                company target that the colour marks. */}
+            <Typography variant="body1" sx={{ ml: { sm: 'auto' } }}>
+              {t('fairThresholds.totalAccuracy')}: <strong>{formatPercent(totalAccuracy, lang)}</strong>
             </Typography>
           </Paper>
           <Box
