@@ -1,8 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import Accordion from '@mui/material/Accordion'
-import AccordionDetails from '@mui/material/AccordionDetails'
-import AccordionSummary from '@mui/material/AccordionSummary'
 import Alert from '@mui/material/Alert'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -13,14 +10,12 @@ import Paper from '@mui/material/Paper'
 import ToggleButton from '@mui/material/ToggleButton'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import Typography from '@mui/material/Typography'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { loadCsv } from '../utils/loadData'
 import { getDisplayData, getOutcomeLabel } from '../utils/translateData'
 import { calculateMetrics, linkThresholds } from '../utils/calculateMetrics'
-import { formatPercent } from '../utils/format'
-import { GROUP_COLORS, UNSUITABLE_COLOR } from '../palette'
-import { DotPlot } from '../components/DotPlot'
-import { ConfusionMatrix } from '../components/ConfusionMatrix'
+import { GROUP_COLORS } from '../palette'
+import { MirroredDotPlot } from '../components/MirroredDotPlot'
+import { ClassSummary } from '../components/ClassSummary'
 import { FairnessRadio } from '../components/FairnessRadio'
 import { IconArray } from '../components/IconArray'
 import { Notes, NotesActions } from '../components/Notes'
@@ -31,53 +26,6 @@ import { ThresholdSlider } from '../components/ThresholdSlider'
 // the linked strategies spread the women's threshold from 55 to 65. Keep the start inside the
 // target range, otherwise the first comparison is made with an invitation count nobody wants.
 const START_THRESHOLD = 63
-
-const metricDefinitions = [
-  'measures.defAccuracy',
-]
-
-function GroupMetrics({ metrics, lang }) {
-  const { t } = useTranslation()
-
-  const items = [
-    { label: 'common.invitations', value: metrics.tp + metrics.fp },
-    { label: 'common.correctInvitations', value: metrics.tp },
-    // The two kinds of error side by side: inviting unsuitable people and missing suitable
-    // ones. Showing only the first pushes learners towards very strict thresholds.
-    { label: 'common.falseHires', value: metrics.fp, isError: true },
-    { label: 'common.missedSuitable', value: metrics.fn, isError: true },
-  ]
-
-  return (
-    <Box sx={{ my: 2 }}>
-      <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 2 }}>
-        {items.map((item) => (
-          <Box
-            key={item.label}
-            sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}
-          >
-            <Typography variant="caption" color="text.secondary">
-              {t(item.label)}
-            </Typography>
-            <Typography
-              variant="h5"
-              sx={{
-                fontWeight: 700,
-                lineHeight: 1.2,
-                color: item.isError && item.value > 0 ? 'error.main' : undefined,
-              }}
-            >
-              {item.value}
-            </Typography>
-          </Box>
-        ))}
-      </Box>
-      <Typography variant="body2" sx={{ mt: 1.5, color: 'text.secondary' }}>
-        {t('common.accuracy')}: <strong>{formatPercent(metrics.accuracy, lang)}</strong>
-      </Typography>
-    </Box>
-  )
-}
 
 export default function FairThresholds() {
   const { t, i18n } = useTranslation()
@@ -168,6 +116,8 @@ export default function FairThresholds() {
   const greenfieldDisplay = displayData.filter((d) => d.group === 'greenfield')
   const unsuitableLabel = getOutcomeLabel('unsuitable', lang)
   const suitableLabel = getOutcomeLabel('suitable', lang)
+  const totalInvited = metricsPink.tp + metricsPink.fp + metricsGreen.tp + metricsGreen.fp
+  const totalInTarget = totalInvited >= 80 && totalInvited <= 100
   const showApproximation =
     [
       'samePositiveRates',
@@ -205,19 +155,36 @@ export default function FairThresholds() {
       <Typography variant="h4" gutterBottom>
         {t('fairThresholds.title')}
       </Typography>
-      <Typography variant="h5" gutterBottom>
-        {t('fairThresholds.lede')}
-      </Typography>
-      <Typography variant="body1" paragraph>
-        {t('fairThresholds.intro')}
+      {/* Page 1 already tells the story and the rule in full; one line is enough here. */}
+      <Typography variant="body1" color="text.secondary" paragraph>
+        {t('intro.scoreText')}
       </Typography>
 
-      <Paper variant="outlined" sx={{ p: 2, my: 2 }}>
-        <Typography variant="h6" gutterBottom>
-          {t('fairThresholds.ruleTitle')}
-        </Typography>
-        <Typography variant="body2">{t('fairThresholds.ruleText')}</Typography>
-      </Paper>
+      {/* The strategy decides how the sliders behave, so it sits right above them. */}
+      <Box sx={{ display: 'flex', justifyContent: 'center', my: 2 }}>
+        <Card variant="outlined" sx={{ minWidth: 0, width: '100%', maxWidth: 900 }}>
+          <CardContent>
+            <FairnessRadio
+              value={strategy}
+              onChange={handleStrategyChange}
+              label={t('fairThresholds.strategyQuestion')}
+            />
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+              {t('fairThresholds.strategyHint')}
+            </Typography>
+            {showApproximation && (
+              <Alert severity="info" sx={{ mt: 1.5 }}>
+                {t('fairThresholds.approximateHint')}
+              </Alert>
+            )}
+            <Box sx={{ mt: 2 }}>
+              <Button variant="outlined" size="small" onClick={reset}>
+                {t('fairThresholds.reset')}
+              </Button>
+            </Box>
+          </CardContent>
+        </Card>
+      </Box>
 
       <Box
         sx={{
@@ -233,14 +200,14 @@ export default function FairThresholds() {
             sx={{
               borderTop: `3px solid ${group.color}`,
               minWidth: 0,
-              // On phones each group keeps its own slider directly above its own
-              // panel: the grid order interleaves slider and panel per group and
-              // moves the view switch to the top. From `md` up the order is DOM
-              // order again: sliders side by side, switch, panels side by side.
-              order: { xs: 1 + 3 * index, md: 0 },
+              // On phones both sliders come first, one below the other, so a coupled
+              // strategy visibly moves the other slider; then the total and the view
+              // switch, then the two panels. From `md` up the order is DOM order again:
+              // sliders side by side, total + switch, panels side by side.
+              order: { xs: 1 + index, md: 0 },
             }}
           >
-            <CardContent>
+            <CardContent sx={{ py: { xs: 1.5, md: 2 }, '&:last-child': { pb: { xs: 1.5, md: 3 } } }}>
               <Typography variant="h6" gutterBottom sx={{ color: group.color }}>
                 {group.sliderTitle}
               </Typography>
@@ -250,21 +217,38 @@ export default function FairThresholds() {
                 min={10}
                 max={100}
               />
-              <GroupMetrics metrics={group.metrics} lang={lang} />
             </CardContent>
           </Card>
         ))}
 
-        <Box sx={{ gridColumn: { md: '1 / -1' }, order: 0, mt: { xs: 0, md: 3 } }}>
+        <Box sx={{ gridColumn: { md: '1 / -1' }, order: { xs: 3, md: 0 }, mt: { xs: 0, md: 3 } }}>
           {/* The company's target from the intro: learners must keep the total in view,
-              otherwise every strategy can be "fixed" by inviting more or fewer people. */}
-          <Typography variant="body1" sx={{ mb: 2 }}>
-            {t('fairThresholds.totalInvitations')}:{' '}
-            <strong>{metricsPink.tp + metricsPink.fp + metricsGreen.tp + metricsGreen.fp}</strong>{' '}
-            <Box component="span" sx={{ color: 'text.secondary' }}>
-              ({t('fairThresholds.totalTarget')})
-            </Box>
-          </Typography>
+              otherwise every strategy can be "fixed" by inviting more or fewer people.
+              The status is plain text on purpose: it is the company's goal, not a fairness
+              verdict, so there is no traffic-light colour. */}
+          <Paper
+            variant="outlined"
+            sx={{
+              px: 2,
+              py: 1.5,
+              mb: 3,
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              columnGap: 1.5,
+              rowGap: 0.5,
+            }}
+          >
+            <Typography variant="h6" component="p" sx={{ m: 0 }}>
+              {t('fairThresholds.totalInvitations')}: <strong>{totalInvited}</strong>
+            </Typography>
+            <Typography variant="body1" color="text.secondary">
+              {t('fairThresholds.totalTarget')} ·{' '}
+              {totalInTarget
+                ? t('fairThresholds.totalInside')
+                : t('fairThresholds.totalOutside')}
+            </Typography>
+          </Paper>
           <Box
             sx={{
               display: 'flex',
@@ -303,7 +287,7 @@ export default function FairThresholds() {
             sx={{
               p: 2,
               minWidth: 0,
-              order: { xs: 2 + 3 * index, md: 0 },
+              order: { xs: 4 + index, md: 0 },
             }}
           >
             <Typography
@@ -320,124 +304,23 @@ export default function FairThresholds() {
                 groupLabel={group.label}
               />
             ) : (
-              <DotPlot
-                data={group.rows}
+              <MirroredDotPlot
+                rows={group.rows}
+                color={group.color}
                 threshold={group.threshold}
-                height={200}
-                fontSize={13}
-                xDomain={[10, 99]}
-                yDomain={[0, 10]}
-                colorDomain={[suitableLabel, unsuitableLabel]}
-                colorRange={[group.color, UNSUITABLE_COLOR]}
-                marginLeft={40}
+                invitedLabel={t('summary.invited')}
+                notInvitedLabel={t('summary.notInvited')}
+                suitableLabel={suitableLabel}
+                unsuitableLabel={unsuitableLabel}
+                xLabel={t('twoPopulations.xAxis')}
+                ariaLabel={t('twoPopulations.plotAria', { group: group.label })}
               />
             )}
+            <ClassSummary metrics={group.metrics} color={group.color} lang={lang} />
           </Paper>
         ))}
       </Box>
 
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-          alignItems: 'start',
-          gap: 2.5,
-          my: 2,
-        }}
-      >
-        <Paper variant="outlined" sx={{ p: 2 }}>
-          <Typography variant="h6" gutterBottom>
-            {t('fairThresholds.measuresTitle')}
-          </Typography>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
-              gap: 1.5,
-            }}
-          >
-            {metricDefinitions.map((key) => (
-              <Typography
-                key={key}
-                variant="body2"
-                dangerouslySetInnerHTML={{ __html: t(key) }}
-              />
-            ))}
-          </Box>
-        </Paper>
-
-        <Card variant="outlined" sx={{ minWidth: 0 }}>
-          <CardContent>
-            <FairnessRadio
-              value={strategy}
-              onChange={handleStrategyChange}
-              label={t('fairThresholds.strategyQuestion')}
-            />
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-              {t('fairThresholds.strategyHint')}
-            </Typography>
-            {showApproximation && (
-              <Alert severity="info" sx={{ mt: 1.5 }}>
-                {t('fairThresholds.approximateHint')}
-              </Alert>
-            )}
-            <Box sx={{ mt: 2 }}>
-              <Button variant="outlined" size="small" onClick={reset}>
-                {t('fairThresholds.reset')}
-              </Button>
-            </Box>
-          </CardContent>
-        </Card>
-      </Box>
-
-      <Accordion sx={{ my: 3 }}>
-        <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-          <Typography sx={{ fontWeight: 600 }}>
-            {t('fairThresholds.detailsTitle')}
-          </Typography>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Typography variant="body2" color="text.secondary" paragraph>
-            {t('fairThresholds.confusionHint')}
-          </Typography>
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-              gap: 2,
-              // Without minWidth: 0 the grid item is as wide as the table and
-              // pushes the page sideways on phones; the TableContainer then
-              // scrolls on its own.
-              '& > *': { minWidth: 0 },
-            }}
-          >
-            <Box>
-              <Typography variant="subtitle2" sx={{ color: GROUP_COLORS.pinkville }}>
-                {t('data.pinkville')}
-              </Typography>
-              <ConfusionMatrix
-                tp={metricsPink.tp}
-                fp={metricsPink.fp}
-                fn={metricsPink.fn}
-                tn={metricsPink.tn}
-                showSums={false}
-              />
-            </Box>
-            <Box>
-              <Typography variant="subtitle2" sx={{ color: GROUP_COLORS.greenfield }}>
-                {t('data.greenfield')}
-              </Typography>
-              <ConfusionMatrix
-                tp={metricsGreen.tp}
-                fp={metricsGreen.fp}
-                fn={metricsGreen.fn}
-                tn={metricsGreen.tn}
-                showSums={false}
-              />
-            </Box>
-          </Box>
-        </AccordionDetails>
-      </Accordion>
 
       <Typography variant="h5" sx={{ mt: 4 }}>
         {t('common.tasks')}

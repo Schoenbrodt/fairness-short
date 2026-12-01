@@ -8,8 +8,8 @@ import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
 import { loadCsv } from '../utils/loadData'
 import { getDisplayData, getOutcomeLabel } from '../utils/translateData'
-import { GROUP_COLORS, UNSUITABLE_COLOR } from '../palette'
-import { DotPlot } from '../components/DotPlot'
+import { GROUP_COLORS } from '../palette'
+import { MirroredDotPlot } from '../components/MirroredDotPlot'
 import { Notes, NotesActions } from '../components/Notes'
 import { TaskBox } from '../components/TaskBox'
 
@@ -58,6 +58,9 @@ export default function Data() {
       <Typography variant="body1" paragraph>
         {t('intro.p1')}
       </Typography>
+      <Typography variant="body1" paragraph sx={{ fontWeight: 700 }}>
+        {t('intro.target')}
+      </Typography>
 
       <Card variant="outlined" sx={{ my: 3 }}>
         <CardContent>
@@ -98,60 +101,36 @@ export default function Data() {
             <Typography variant="body2">{t('twoPopulations.knownOutcomes')}</Typography>
           </Paper>
 
-          <Box
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-              gap: 2.5,
-              my: 2,
-            }}
-          >
-            <Card sx={{ borderTop: `3px solid ${GROUP_COLORS.pinkville}` }}>
-              <CardContent>
-                <Typography
-                  variant="h6"
-                  gutterBottom
-                  sx={{ color: GROUP_COLORS.pinkville }}
-                >
-                  {t('data.pinkville')}
-                </Typography>
-                <DotPlot
-                  data={pinkvilleData}
-                  height={220}
-                  fontSize={13}
-                  yLabel={t('twoPopulations.yAxis')}
-                  colorDomain={[suitableLabel, unsuitableLabel]}
-                  colorRange={[GROUP_COLORS.pinkville, UNSUITABLE_COLOR]}
-                  yDomain={[0, 10]}
-                  marginTop={34}
-                  marginLeft={40}
-                />
-              </CardContent>
-            </Card>
-
-            <Card sx={{ borderTop: `3px solid ${GROUP_COLORS.greenfield}` }}>
-              <CardContent>
-                <Typography
-                  variant="h6"
-                  gutterBottom
-                  sx={{ color: GROUP_COLORS.greenfield }}
-                >
-                  {t('data.greenfield')}
-                </Typography>
-                <DotPlot
-                  data={greenfieldData}
-                  height={220}
-                  fontSize={13}
-                  yLabel={t('twoPopulations.yAxis')}
-                  colorDomain={[suitableLabel, unsuitableLabel]}
-                  colorRange={[GROUP_COLORS.greenfield, UNSUITABLE_COLOR]}
-                  yDomain={[0, 10]}
-                  marginTop={34}
-                  marginLeft={40}
-                />
-              </CardContent>
-            </Card>
-          </Box>
+          {/* One card, the two groups one below the other on the same x axis, so the
+              positions of the suitable and unsuitable applicants can be compared directly. */}
+          <Card sx={{ my: 2 }}>
+            <CardContent>
+              <Typography variant="body2" color="text.secondary" paragraph>
+                {t('twoPopulations.plotHint')}
+              </Typography>
+              {[
+                { key: 'pinkville', rows: pinkvilleData },
+                { key: 'greenfield', rows: greenfieldData },
+              ].map((group, index) => (
+                <Box key={group.key} sx={{ mt: index === 0 ? 0 : 2 }}>
+                  <Typography
+                    variant="h6"
+                    sx={{ color: GROUP_COLORS[group.key], mb: 0.5 }}
+                  >
+                    {t(`data.${group.key}`)}
+                  </Typography>
+                  <MirroredDotPlot
+                    rows={group.rows}
+                    color={GROUP_COLORS[group.key]}
+                    suitableLabel={suitableLabel}
+                    unsuitableLabel={unsuitableLabel}
+                    xLabel={index === 1 ? t('twoPopulations.xAxis') : null}
+                    ariaLabel={t('twoPopulations.plotAria', { group: t(`data.${group.key}`) })}
+                  />
+                </Box>
+              ))}
+            </CardContent>
+          </Card>
 
           <Typography variant="h5" sx={{ mt: 4 }}>
             {t('common.tasks')}

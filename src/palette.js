@@ -11,6 +11,3 @@ export const GROUP_COLORS = {
 }
 
 export const UNSUITABLE_COLOR = '#9e9e9e'
-
-/** Opacity of the dots below the threshold in the threshold plots. */
-export const NOT_INVITED_OPACITY = 0.45

@@ -59,14 +59,15 @@ would look perfectly fair. The second is the counterweight: without it, very str
 
 ## Icon array and dot plots
 
-The thresholds page keeps the two sliders and their metrics in one card row. Below it, a
-`Personen | Punkte` toggle switches the panel between the icon array (the default) and the dot
-plots; title and hint follow the active view. Because the metrics sit on the slider cards, they
-stay visible in both views, and the live threshold line/dimming works in both. The toggle is
+The thresholds page keeps the two sliders in one card row. Below it, a `Personen | Punkte`
+toggle switches the panel between the icon array (the default) and the dot plots; title and hint
+follow the active view. The counts (`ClassSummary`) sit below either view, and the live
+threshold line works in both. The toggle is
 hidden in print, so a printout shows whichever view is active.
 
-On phones the grid reorders so that each group keeps its slider directly above its own panel:
-switch, Männer slider + metrics, Männer panel, Frauen slider + metrics, Frauen panel. From `md`
+On phones the grid reorders so that both sliders come first, one below the other: Männer slider,
+Frauen slider, total + switch, Männer panel, Frauen panel. A coupled strategy then visibly moves
+the other slider. From `md`
 up the two sliders sit side by side, then the switch, then the two panels side by side.
 
 Below the two group cards, each application is drawn as a small figure (20 × 10 grid per group,
@@ -77,23 +78,27 @@ women, grey for unsuitable in both groups) and **fill = invitation** (filled = i
 not invited). So TP is a filled group-coloured figure, FN a group-coloured outline, FP a filled
 grey figure and TN a grey outline. The fill/outline contrast never depends on hue, and grey
 (`#9e9e9e`) is clearly lighter than lilac, so the core distinction survives greyscale; green and
-grey are closer in luminance, which is why the four counts are printed as a legend. A legend
-below each array lists the four counts. The arrays update live with the sliders.
+grey are closer in luminance, which is why the four counts are printed next to swatches. Below each
+panel (icon array or dot plot) a 2 × 2 table (`ClassSummary`) lists them, laid out like the
+figure blocks: suitable/unsuitable rows, invited/not invited columns, plus totals and accuracy.
+It replaces the old legend, the counts on the slider cards and the confusion-matrix accordion. The arrays update live with the sliders.
 
 ## Mobile
 
-The layout is checked at 320, 390, 768 and 1440 px. Three rules keep long German pages inside the
-viewport: headings use `clamp()` sizes plus `overflowWrap`/`hyphens` in `src/theme.js`, grid
-children that contain a table need `minWidth: 0` (otherwise the table's min-content width pushes
-the page sideways), and the confusion matrix then scrolls inside its own `TableContainer`.
+The layout is checked at 320, 390, 768 and 1440 px. Two rules keep long German pages inside the
+viewport: headings use `clamp()` sizes plus `overflowWrap`/`hyphens` in `src/theme.js` and grid
+children that contain wide content need `minWidth: 0` (otherwise their min-content width pushes
+the page sideways).
 
 ## Colour rule
 
-The same palette is used everywhere (`src/palette.js`): hue = suitability, fill/opacity =
+The same palette is used everywhere (`src/palette.js`): hue = suitability, fill =
 invitation. The two group plots on the data page carry the group colour for suitable and grey for
 unsuitable applicants; there is no combined 400-application plot, because a single chart cannot
-show both groups and both outcomes without breaking the rule. In the threshold plots the
-dots below the threshold are dimmed to 45 % opacity instead of being recoloured.
+show both groups and both outcomes without breaking the rule. In the threshold dot plots
+not-invited dots are drawn as outlines, exactly like the not-invited figures in the icon array.
+Both pages use the same component (`MirroredDotPlot`), so the data page and the „Punkte“ view
+look the same.
 
 ## Notes and printing
 
@@ -108,7 +113,7 @@ current charts and metrics.
 ```
 src/
 ├── palette.js      # class colours: hue = suitability, fill = invitation
-├── components/     # DotPlot, IconArray, ConfusionMatrix, Notes, sliders, task boxes, layout
+├── components/     # MirroredDotPlot, IconArray, ClassSummary, Notes, sliders, task boxes, layout
 ├── locales/        # de.json, en.json
 ├── pages/          # Data (entry + distributions), FairThresholds, About
 ├── utils/          # CSV loading, display labels, metrics, classification, threshold search, formatting

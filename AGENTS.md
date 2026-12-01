@@ -18,17 +18,20 @@ automated hiring. It keeps two pages of the larger app:
    data, and a separate cover page cost one screen of navigation for five lines of text.
 2. **Fair hiring thresholds** (`/:lang/thresholds`) — two sliders, five linking strategies (same decision
    thresholds, same invitation rates, same hit rates, same accuracies, same unsuitable-invitation
-   rates), and on each slider card a 2 × 2 grid with the number of invitations (`tp + fp`), the
-   number of correct invitations (`tp`), the unsuitable invitations (`fp`) and the suitable
-   applicants not invited (`fn`), with accuracy in a line below. Both sliders start at 63/63
+   rates). The slider cards hold only the sliders. Every count lives in one place:
+   `ClassSummary` below each group's panel (icon array or dot plot), a 2 × 2 table laid out like
+   the figure blocks — suitable/unsuitable rows, invited/not invited columns, a total row and the
+   accuracy below. The errors (`fp`, `fn`) are red when > 0. Do not repeat these counts on the
+   slider cards, in the icon-array legend or in a separate confusion matrix. Both sliders start at 63/63
    (`START_THRESHOLD`), inside the company's target of 80–100 invitations in total, which the
-   intro states and the page shows above the view switch. The cards show absolute counts on purpose; the rates remain the targets of
-   the „Gleiche …“ strategies. Both sliders stay movable: under a
+   intro states and the page shows above the view switch. Page order: title, the rule as one line (page 1 tells the story; do
+   not repeat it), strategy card
+   (each option carries a plain-language hint, e.g. „Gleiche Positivraten“ = equally many
+   invitations), slider cards, total banner, icon array / dot plots, tasks. Keep the strategy above the sliders: it decides how they behave. The page shows
+   absolute counts on purpose; the rates remain the targets of the „Gleiche …“ strategies. Both sliders stay movable: under a
    “same …” strategy the slider the learner moves drives the other group, so neither group is
    subordinate (do not re-disable the women's slider). Below the cards a
-   `ToggleButtonGroup` switches between the icon array (default) and the dot plots; the metrics
-   live on the slider cards, so they are visible in both views. The confusion matrices remain
-   optional details in an accordion.
+   `ToggleButtonGroup` switches between the icon array (default) and the dot plots; `ClassSummary` sits below either view, so the counts are visible in both.
 
 The underlying teaching activity is about credit scoring; this app uses a hiring story. The
 threshold decides who is **invited to an interview**, not who is hired. The short version
@@ -84,13 +87,23 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   (`localStorage` holds only the language and the notes). The toggle carries `no-print`, so a
   printout shows the active view. Sliders and panels live in one CSS grid: from `md` up the DOM
   order applies (sliders side by side, switch, panels side by side), below `md` the grid `order`
-  interleaves them per group (`1 + 3 * index` for the slider, `2 + 3 * index` for the panel) so a
-  phone shows Männer-Slider above the Männer panel and then the same for Frauen. Keep those two
+  puts both sliders first (`1 + index`), then the total and the switch (`3`), then the panels
+  (`4 + index`), so on a phone a coupled strategy visibly moves the other slider. Keep these
   numbers in sync when adding a group.
-- `src/components/DotPlot.jsx` — Observable Plot wrapper. It owns the `ResizeObserver`; do not
-  move it back into a callback ref (React 18 ignores ref cleanup).
-- `src/palette.js` — the only place where class colours live: `GROUP_COLORS`, `UNSUITABLE_COLOR`,
-  `NOT_INVITED_OPACITY`. The rule is **hue = suitability, fill/opacity = invitation**: suitable
+- `src/components/MirroredDotPlot.jsx` — the only dot plot, used on both pages so they look
+  the same: suitable dots stacked above the axis, unsuitable below, same x domain (`[20, 90]`)
+  and y scale for both groups. On the data page the groups sit one below the other in one card
+  and share the x axis. On the thresholds page („Punkte“ view) it gets a `threshold`: a labelled
+  vertical line („← nicht eingeladen | eingeladen →“), the invited side shaded, and filled =
+  invited / outline = not invited, exactly like the icon array. There is deliberately no y axis:
+  the plot is about positions on the score axis, and mirrored counts confused more than they
+  helped. The row labels („Geeignet“ / „Nicht geeignet“) sit in the left margin from 520 px
+  plot width, in the corners below that. The dot radius
+  follows the width, so neighbouring scores never merge into bars. It owns its
+  `ResizeObserver`; do not move it into a callback ref (React 18 ignores ref cleanup).
+- `src/components/IconArray.jsx` captions each block („100 geeignete“ / „100 ungeeignete“).
+- `src/palette.js` — the only place where class colours live: `GROUP_COLORS`, `UNSUITABLE_COLOR`.
+  The rule is **hue = suitability, fill = invitation**: suitable
   applicants keep their group colour, unsuitable applicants are the same grey in both groups.
   Keep this module free of React and i18n, and use it instead of inline hex values.
 - `src/components/IconArray.jsx` — one SVG with a `<symbol>` reused 200 times per group, so no
@@ -106,8 +119,8 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   invited, outline = not invited): TP filled group colour, FN group-colour outline, FP filled
   grey, TN grey outline. The fill/outline difference never depends on hue; grey (`#9e9e9e`) is
   clearly lighter than lilac and about 12 % lighter than green, so hue alone would not separate
-  green from grey in a greyscale print — the legend carries the counts. Do not reintroduce a
-  red/green/amber class palette. Counts are printed as a legend below.
+  green from grey in a greyscale print — `ClassSummary` carries the counts. Do not reintroduce a
+  red/green/amber class palette. The counts are printed by `ClassSummary` below the panel.
 - `src/utils/classify.js` — pure `classify`, `countClasses`, `sortByClass` for the icon array.
   Keep it free of React and i18n; `countClasses` must stay equal to the confusion matrix.
 - `src/utils/calculateMetrics.js` — pure metrics. It takes the canonical `group` key and
@@ -156,8 +169,7 @@ formatting. Add a test for any change to `calculateMetrics`, `findThresholdForMe
 The layout is checked at 320, 390, 768 and 1440 px. Headings use `clamp()` sizes plus
 `overflowWrap`/`hyphens` so long German words are not clipped; any grid child that contains a
 table needs `minWidth: 0`, otherwise the table's min-content width pushes the page sideways. The
-confusion matrix then scrolls inside its own `TableContainer`, and the icon array drops to 12
-columns below `sm`.
+icon array drops to 12 columns below `sm`.
 
 ## Notes and sharing
 

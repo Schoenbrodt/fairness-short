@@ -4,17 +4,43 @@ import FormLabel from '@mui/material/FormLabel'
 import RadioGroup from '@mui/material/RadioGroup'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Radio from '@mui/material/Radio'
+import Box from '@mui/material/Box'
+import Typography from '@mui/material/Typography'
 
 export function FairnessRadio({ value, onChange, label }) {
   const { t } = useTranslation()
 
   const options = [
-    { key: 'independent', label: t('fairThresholds.independent') },
-    { key: 'sameThresholds', label: t('fairThresholds.sameThresholds') },
-    { key: 'samePositiveRates', label: t('fairThresholds.samePositiveRates') },
-    { key: 'sameTruePositiveRates', label: t('fairThresholds.sameTruePositiveRates') },
-    { key: 'sameAccuracies', label: t('fairThresholds.sameAccuracies') },
-    { key: 'sameFalsePositiveRates', label: t('fairThresholds.sameFalsePositiveRates') },
+    {
+      key: 'independent',
+      label: t('fairThresholds.independent'),
+      hint: t('fairThresholds.independentHint'),
+    },
+    {
+      key: 'sameThresholds',
+      label: t('fairThresholds.sameThresholds'),
+      hint: t('fairThresholds.sameThresholdsHint'),
+    },
+    {
+      key: 'samePositiveRates',
+      label: t('fairThresholds.samePositiveRates'),
+      hint: t('fairThresholds.samePositiveRatesHint'),
+    },
+    {
+      key: 'sameTruePositiveRates',
+      label: t('fairThresholds.sameTruePositiveRates'),
+      hint: t('fairThresholds.sameTruePositiveRatesHint'),
+    },
+    {
+      key: 'sameAccuracies',
+      label: t('fairThresholds.sameAccuracies'),
+      hint: t('fairThresholds.sameAccuraciesHint'),
+    },
+    {
+      key: 'sameFalsePositiveRates',
+      label: t('fairThresholds.sameFalsePositiveRates'),
+      hint: t('fairThresholds.sameFalsePositiveRatesHint'),
+    },
   ]
 
   return (
@@ -31,9 +57,20 @@ export function FairnessRadio({ value, onChange, label }) {
           <FormControlLabel
             key={opt.key}
             value={opt.key}
-            control={<Radio size="small" />}
-            label={opt.label}
-            sx={{ '& .MuiFormControlLabel-label': { fontSize: '0.85rem' } }}
+            control={<Radio size="small" sx={{ mt: -0.5 }} />}
+            label={
+              <Box>
+                <Typography variant="body2" sx={{ fontSize: '0.85rem', fontWeight: 600 }}>
+                  {opt.label}
+                </Typography>
+                {/* Plain-language reading of the strategy: with two groups of the same size
+                    (and 100 suitable / 100 unsuitable each) a rate is the same as a count. */}
+                <Typography variant="caption" color="text.secondary" component="span">
+                  {opt.hint}
+                </Typography>
+              </Box>
+            }
+            sx={{ alignItems: 'flex-start', mb: 1 }}
           />
         ))}
       </RadioGroup>

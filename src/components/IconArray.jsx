@@ -13,6 +13,8 @@ const CELL = 24
 const ICON = 20
 // Vertical gap between the suitable block and the unsuitable block.
 const BLOCK_GAP = CELL / 2
+// Height of the small caption above each block („100 geeignete“ / „100 ungeeignete“).
+const LABEL = 18
 
 /**
  * One figure per application in two fixed blocks: suitable applications on top
@@ -20,10 +22,12 @@ const BLOCK_GAP = CELL / 2
  * not change size with the threshold, so an unsuitable invitation fills a grey
  * figure in the lower block instead of pushing figures around. The score plays
  * no role. Hue encodes suitability (group colour = suitable, grey = unsuitable),
- * fill encodes the invitation: filled = invited, outline = not invited. The fill/outline contrast carries the
- * invitation independently of hue; grey is clearly lighter than lilac and only
- * a little lighter than green, so in greyscale the legend carries the counts.
- * Counts are printed below the grid because nobody counts 77 figures.
+ * fill encodes the invitation: filled = invited, outline = not invited. The
+ * fill/outline contrast carries the invitation independently of hue; grey is clearly lighter than lilac and only
+ * a little lighter than green, so in greyscale the block captions and the counts
+ * below carry the meaning. Each block has a caption, so nobody needs a legend to
+ * know that the upper block is the suitable applications.
+ * The counts are printed by ClassSummary below the panel, shared with the dot plot.
  *
  * The grid has 20 columns on desktop and 12 on phones: the fixed viewBox keeps
  * scaling with the container, and fewer columns mean bigger figures.
@@ -52,27 +56,21 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
     tn: { fill: 'none', stroke: UNSUITABLE_COLOR, strokeWidth: 1.6 },
   }
 
-  const swatchStyles = {
-    tp: { bgcolor: color },
-    fp: { bgcolor: UNSUITABLE_COLOR },
-    fn: { border: `1.5px solid ${color}` },
-    tn: { border: `1.5px solid ${UNSUITABLE_COLOR}` },
-  }
-
   const rowCount = layout.reduce((max, item) => Math.max(max, item.gridRow + 1), 0)
   const hasGap = layout.some((item) => item.block === 0) && layout.some((item) => item.block === 1)
-  const height = rowCount * CELL + (hasGap ? BLOCK_GAP : 0)
-
-  const legend = [
-    [
-      { key: 'tp', label: 'iconArray.legendTp', count: counts.tp },
-      { key: 'fn', label: 'iconArray.legendFn', count: counts.fn },
-    ],
-    [
-      { key: 'fp', label: 'iconArray.legendFp', count: counts.fp },
-      { key: 'tn', label: 'iconArray.legendTn', count: counts.tn },
-    ],
-  ]
+  const suitableCount = layout.filter((item) => item.block === 0).length
+  const unsuitableCount = total - suitableCount
+  const unsuitableStartRow = layout.find((item) => item.block === 1)?.gridRow ?? rowCount
+  // Top edge of each block: block 0 below its caption, block 1 below the gap and its caption.
+  const blockTop = [LABEL, LABEL + unsuitableStartRow * CELL + BLOCK_GAP + LABEL]
+  const height = rowCount * CELL + (hasGap ? BLOCK_GAP + 2 * LABEL : LABEL)
+  const captions = [
+    suitableCount > 0 && { y: blockTop[0], text: t('iconArray.blockSuitable', { count: suitableCount }) },
+    unsuitableCount > 0 && {
+      y: hasGap ? blockTop[1] : LABEL,
+      text: t('iconArray.blockUnsuitable', { count: unsuitableCount }),
+    },
+  ].filter(Boolean)
 
   return (
     <Box>
@@ -95,60 +93,35 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
             <path d="M4.2 21.5c0-4.3 3.5-7.8 7.8-7.8s7.8 3.5 7.8 7.8z" />
           </symbol>
         </defs>
+        {captions.map((caption) => (
+          <text
+            key={caption.text}
+            x={(CELL - ICON) / 2}
+            y={caption.y - 5}
+            fontSize="12"
+            fontWeight="600"
+            fill="#666"
+            fontFamily="inherit"
+          >
+            {caption.text}
+          </text>
+        ))}
         {layout.map((item, index) => (
           <use
             key={index}
             href={`#${symbolId}`}
             x={item.gridColumn * CELL + (CELL - ICON) / 2}
-            y={item.gridRow * CELL + (item.block === 1 ? BLOCK_GAP : 0) + (CELL - ICON) / 2}
+            y={
+              (item.block === 1 && hasGap ? blockTop[1] - unsuitableStartRow * CELL : blockTop[0]) +
+              item.gridRow * CELL +
+              (CELL - ICON) / 2
+            }
             width={ICON}
             height={ICON}
             {...iconStyles[item.cls]}
           />
         ))}
       </svg>
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-          columnGap: 2,
-          rowGap: 1,
-          mt: 1.5,
-        }}
-      >
-        {legend.map((column, columnIndex) => (
-          <Box
-            key={columnIndex}
-            sx={{
-              display: 'grid',
-              gridTemplateColumns: '12px 1fr auto',
-              columnGap: 1,
-              rowGap: 0.5,
-              alignItems: 'center',
-            }}
-          >
-            {column.map((item) => (
-              <Box key={item.key} sx={{ display: 'contents' }}>
-                <Box
-                  sx={{
-                    width: 10,
-                    height: 10,
-                    borderRadius: 0.5,
-                    boxSizing: 'border-box',
-                    ...swatchStyles[item.key],
-                  }}
-                />
-                <Typography variant="caption" color="text.secondary">
-                  {t(item.label)}
-                </Typography>
-                <Typography variant="body2" sx={{ fontWeight: 700, textAlign: 'right' }}>
-                  {item.count}
-                </Typography>
-              </Box>
-            ))}
-          </Box>
-        ))}
-      </Box>
     </Box>
   )
 }

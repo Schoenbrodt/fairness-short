@@ -15,18 +15,6 @@
   },
   "common": {
     "tasks": "Aufgaben",
-    "sum": "Summe",
-    "predictionOffer": "Vorhersage: Einladung",
-    "predictionNoOffer": "Vorhersage: keine Einladung",
-    "dataSuitable": "Daten: geeignet",
-    "dataUnsuitable": "Daten: nicht geeignet",
-    "accuracy": "Genauigkeit",
-    "positiveRate": "Einladungsquote",
-    "truePositiveRate": "Trefferquote",
-    "invitations": "Anzahl Einladungen",
-    "correctInvitations": "Anzahl richtige Einladungen",
-    "falseHires": "Fehleinladungen",
-    "missedSuitable": "Geeignet, nicht eingeladen",
     "previous": "Zurück",
     "next": "Weiter"
   },
@@ -37,7 +25,8 @@
   "intro": {
     "title": "Fairness in der Personalauswahl",
     "lede": "Sollte ein Algorithmus entscheiden, wer zum Vorstellungsgespräch eingeladen wird?",
-    "p1": "Ein Unternehmen nutzt ein Modell, das jeder Bewerbung einen Eignungsscore gibt. Das Unternehmen möchte insgesamt 80–100 Personen zum Vorstellungsgespräch einladen. Du bist Fairnessberater:in und legst fest, ab welchem Score eingeladen wird, für beide Gruppen getrennt oder gemeinsam.",
+    "p1": "Ein Unternehmen nutzt ein Modell, das jeder Bewerbung einen Eignungsscore gibt. Du bist Fairnessberater:in und legst fest, ab welchem Score eingeladen wird, für beide Gruppen getrennt oder gemeinsam.",
+    "target": "Das Unternehmen möchte insgesamt 80–100 Personen zum Vorstellungsgespräch einladen.",
     "note": "Alle Personen sind fiktiv.",
     "scoreTitle": "Eignungsscore und Entscheidungsgrenze",
     "scoreText": "Score ≥ Grenze → Einladung. Score < Grenze → keine Einladung."
@@ -48,38 +37,41 @@
     "intro2": "Das Modell vergibt Scores von 0 bis 100. Es hat aus früheren Einstellungen gelernt, in denen Männer bevorzugt wurden. Geeignete Männer erhalten deshalb im Schnitt höhere Scores als geeignete Frauen. Außerdem hat das Modell nur wenige eingestellte Frauen gesehen: Bei Frauen unterscheidet es geeignete und ungeeignete Personen schlechter.",
     "knownOutcomesTitle": "Vereinfachung",
     "knownOutcomes": "Für unsere Daten ist die Eignung bekannt. In der Realität kennt man sie oft nur bei eingestellten Personen.",
-    "yAxis": "Anzahl Personen",
     "taskALabel": "Aufgabe 1: Vergleichen",
     "taskA": "Bei welchen Scores liegen die geeigneten, bei welchen die ungeeigneten Personen? Vergleiche Männer und Frauen. Was fällt dir auf?",
     "taskBLabel": "Aufgabe 2: Vorhersagen",
-    "taskB": "Beide Gruppen bekommen die Grenze 60. Wer wird häufiger eingeladen? Werden geeignete Personen in beiden Gruppen gleich oft eingeladen? Schätze und notiere. Auf der nächsten Seite kannst du es prüfen."
+    "taskB": "Beide Gruppen bekommen die Grenze 60. Wer wird häufiger eingeladen? Werden geeignete Personen in beiden Gruppen gleich oft eingeladen? Schätze und notiere. Auf der nächsten Seite kannst du es prüfen.",
+    "plotHint": "Jeder Punkt ist eine Bewerbung. Oben stehen die geeigneten, unten die ungeeigneten Personen. Beide Gruppen haben dieselbe Score-Achse.",
+    "xAxis": "Eignungsscore →",
+    "plotAria": "{{group}}: Scores der geeigneten Bewerbungen über der Linie, der ungeeigneten darunter."
   },
   "fairThresholds": {
     "title": "Faire Entscheidungsgrenzen!?",
-    "lede": "Du bist Fairnessberater:in. Lege die Regeln für die Personalauswahl fest.",
-    "intro": "Mit den Slidern legst du fest, ab welchem Score eine Einladung zum Vorstellungsgespräch ausgesprochen wird. Du kannst für beide Gruppen unterschiedliche Grenzen wählen – oder eine gemeinsame.",
-    "ruleTitle": "Die Entscheidungsregel",
-    "ruleText": "Liegt der Score einer Bewerbung auf oder über der Grenze, wird die Person zum Vorstellungsgespräch eingeladen. Liegt er darunter, wird sie nicht eingeladen.",
-    "measuresTitle": "Die Kennzahlen",
-    "detailsTitle": "Konfusionsmatrix",
-    "confusionHint": "In der Konfusionsmatrix stehen die Zeilen für die tatsächliche Eignung und die Spalten für die Vorhersage des Modells.",
     "strategyQuestion": "Wie sollen die beiden Grenzen gewählt werden?",
     "strategyTitle": "Strategie",
     "strategyHint": "Die fünf „Gleiche …“-Strategien koppeln beide Slider: Wenn du einen verschiebst, passt sich der andere automatisch an. Bei „Eigene Grenzen für beide Gruppen“ stellst du sie selbst ein.",
     "approximateHint": "Die Scores sind diskret. „Gleiche Positivraten“, „Gleiche Richtig-Positiv-Raten“, „Gleiche Genauigkeiten“ und „Gleiche Falsch-Positiv-Raten“ sind deshalb oft nur näherungsweise erreichbar.",
     "independent": "Eigene Grenzen für beide Gruppen",
+    "independentHint": "Du stellst beide Grenzen selbst ein.",
     "sameThresholds": "Gleiche Entscheidungsgrenzen",
+    "sameThresholdsHint": "Für beide Gruppen gilt dieselbe Grenze.",
     "samePositiveRates": "Gleiche Positivraten",
+    "samePositiveRatesHint": "Beide Gruppen bekommen gleich viele Einladungen.",
     "sameTruePositiveRates": "Gleiche Richtig-Positiv-Raten",
+    "sameTruePositiveRatesHint": "In beiden Gruppen werden gleich viele Geeignete eingeladen.",
     "sameAccuracies": "Gleiche Genauigkeiten",
+    "sameAccuraciesHint": "In beiden Gruppen wird derselbe Anteil der Bewerbungen richtig eingeschätzt.",
     "sameFalsePositiveRates": "Gleiche Falsch-Positiv-Raten",
+    "sameFalsePositiveRatesHint": "Beide Gruppen bekommen gleich viele Fehleinladungen.",
     "thresholdPinkville": "Entscheidungsgrenze für Männer",
     "thresholdGreenfield": "Entscheidungsgrenze für Frauen",
     "reset": "Auf 63/63 zurücksetzen",
     "totalTarget": "Ziel des Unternehmens: 80–100",
+    "totalOutside": "außerhalb des Zielbereichs",
+    "totalInside": "im Zielbereich",
     "totalInvitations": "Insgesamt eingeladen",
     "task1Label": "Aufgabe 1: Ausprobieren",
-    "task1": "Wähle nacheinander die sechs Strategien. Was passiert mit den Positivraten und Richtig-Positiv-Raten der beiden Gruppen?",
+    "task1": "Wähle nacheinander die sechs Strategien. Wie verändern sich die Einladungen und die richtigen Einladungen der beiden Gruppen?",
     "task2Label": "Aufgabe 2: Entscheiden",
     "task2": "Welche Grenzen wählst du, wenn insgesamt 80–100 Personen eingeladen werden sollen? Begründe in wenigen Sätzen.",
     "task3Label": "Aufgabe 3: Beurteilen",
@@ -111,23 +103,28 @@
     "backToModule": "Zur Startseite",
     "adaptationNote": "Diese Kurzfassung überträgt die Idee auf die Personalauswahl. Die Studie selbst untersucht Fairness in der Kreditvergabe."
   },
-  "measures": {
-    "defAccuracy": "<b>Genauigkeit:</b> Anteil der Bewerbungen, die richtig eingeschätzt werden – eingeladen oder nicht eingeladen."
-  },
   "iconArray": {
     "hint": "Jede Figur steht für eine Bewerbung.",
-    "legendTp": "Richtig eingeladen",
-    "legendFp": "Fehleinladungen",
-    "legendFn": "Geeignet, nicht eingeladen",
-    "legendTn": "Ungeeignet, nicht eingeladen",
-    "ariaLabel": "{{group}}: {{total}} Bewerbungen – {{tp}} richtig eingeladen, {{fp}} Fehleinladungen, {{fn}} geeignet und nicht eingeladen, {{tn}} ungeeignet und nicht eingeladen."
+    "ariaLabel": "{{group}}: {{total}} Bewerbungen – {{tp}} richtig eingeladen, {{fp}} Fehleinladungen, {{fn}} geeignet und nicht eingeladen, {{tn}} ungeeignet und nicht eingeladen.",
+    "blockSuitable": "{{count}} geeignete",
+    "blockUnsuitable": "{{count}} ungeeignete"
+  },
+  "summary": {
+    "invited": "eingeladen",
+    "notInvited": "nicht eingeladen",
+    "suitable": "geeignet",
+    "unsuitable": "ungeeignet",
+    "total": "zusammen",
+    "falseHires": "Fehleinladungen",
+    "accuracy": "Genauigkeit",
+    "accuracyHint": "Anteil richtig eingeschätzter Bewerbungen"
   },
   "views": {
     "label": "Darstellung wählen",
     "title": "200 Bewerbungen pro Gruppe",
     "icons": "Personen",
     "dots": "Punkte",
-    "dotsHint": "Jeder Punkt ist eine Bewerbung, die Höhe zählt die Bewerbungen mit diesem Score. Lila oder grün = geeignet, grau = nicht geeignet; Punkte unterhalb der Grenze sind abgeblendet."
+    "dotsHint": "Jeder Punkt ist eine Bewerbung – wie auf Seite 1: oben die geeigneten, unten die ungeeigneten Personen. Wer rechts der Grenze im hinterlegten Bereich liegt, wird eingeladen."
   },
   "notes": {
     "label": "Deine Notiz",
