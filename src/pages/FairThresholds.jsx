@@ -123,6 +123,14 @@ export default function FairThresholds() {
   const totalInvited = metricsPink.tp + metricsPink.fp + metricsGreen.tp + metricsGreen.fp
   const totalInTarget = totalInvited >= 80 && totalInvited <= 100
   const totalAccuracy = overallAccuracy(metricsPink, metricsGreen)
+  // Best accuracy each group can reach with any threshold: explains why "same accuracies"
+  // often cannot be met exactly (the better-measured group cannot be matched from above).
+  const maxAccuracy = { pinkville: 0, greenfield: 0 }
+  for (const group of ['pinkville', 'greenfield']) {
+    for (let threshold = 10; threshold <= 100; threshold += 1) {
+      maxAccuracy[group] = Math.max(maxAccuracy[group], calculateMetrics(rawData, group, threshold).accuracy)
+    }
+  }
   const showApproximation =
     [
       'samePositiveRates',
@@ -165,9 +173,10 @@ export default function FairThresholds() {
         {t('intro.scoreText')}
       </Typography>
 
-      {/* The strategy decides how the sliders behave, so it sits right above them. */}
+      {/* The strategy decides how the sliders behave, so it sits right above them, as wide
+          as the slider row below. */}
       <Box sx={{ display: 'flex', justifyContent: 'center', my: 2 }}>
-        <Card variant="outlined" sx={{ minWidth: 0, width: '100%', maxWidth: 900 }}>
+        <Card variant="outlined" sx={{ minWidth: 0, width: '100%' }}>
           <CardContent>
             <FairnessRadio
               value={strategy}
@@ -180,6 +189,15 @@ export default function FairThresholds() {
             {showApproximation && (
               <Alert severity="info" sx={{ mt: 1.5 }}>
                 {t('fairThresholds.approximateHint')}
+                {strategy === 'sameAccuracies' && (
+                  <>
+                    {' '}
+                    {t('fairThresholds.accuracyLimitHint', {
+                      women: formatPercent(maxAccuracy.greenfield, lang),
+                      men: formatPercent(maxAccuracy.pinkville, lang),
+                    })}
+                  </>
+                )}
               </Alert>
             )}
             <Box sx={{ mt: 2 }}>
@@ -229,7 +247,8 @@ export default function FairThresholds() {
         <Box sx={{ gridColumn: { md: '1 / -1' }, order: { xs: 3, md: 0 }, mt: { xs: 0, md: 3 } }}>
           {/* The company's target from the intro: learners must keep the total in view,
               otherwise every strategy can be "fixed" by inviting more or fewer people.
-              Green inside the target, amber outside. This colours the company's goal only;
+              Teal (the app's primary colour) inside the target, amber outside: no green, which
+              is the women's colour. This colours the company's goal only;
               it is not a fairness verdict, so no fairness metric gets such a colour. */}
           <Paper
             variant="outlined"
@@ -243,13 +262,13 @@ export default function FairThresholds() {
               columnGap: 1.5,
               rowGap: 0.5,
               borderWidth: 2,
-              borderColor: totalInTarget ? 'success.main' : 'warning.main',
+              borderColor: totalInTarget ? 'primary.main' : 'warning.main',
               bgcolor: (theme) =>
-                alpha(totalInTarget ? theme.palette.success.main : theme.palette.warning.main, 0.08),
+                alpha(totalInTarget ? theme.palette.primary.main : theme.palette.warning.main, 0.1),
             }}
           >
             {totalInTarget ? (
-              <CheckCircleIcon sx={{ color: 'success.main' }} aria-hidden />
+              <CheckCircleIcon sx={{ color: 'primary.main' }} aria-hidden />
             ) : (
               <WarningAmberIcon sx={{ color: 'warning.main' }} aria-hidden />
             )}
@@ -260,7 +279,7 @@ export default function FairThresholds() {
               {t('fairThresholds.totalTarget')} ·{' '}
               <Box
                 component="strong"
-                sx={{ color: totalInTarget ? 'success.dark' : 'warning.dark' }}
+                sx={{ color: totalInTarget ? '#2f6f7d' : '#9a5b12' }}
               >
                 {totalInTarget
                   ? t('fairThresholds.totalInside')
@@ -371,6 +390,22 @@ export default function FairThresholds() {
         </Typography>
         <Notes id="thresholds-3" />
       </TaskBox>
+
+      {/* A short closing so the page does not end on an open task: the key insight of the
+          activity, for learners working without a teacher. */}
+      <Paper
+        variant="outlined"
+        sx={{ p: 2.5, my: 3, bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06) }}
+      >
+        <Typography variant="h6" gutterBottom>
+          {t('fairThresholds.closingTitle')}
+        </Typography>
+        {['closing1', 'closing2', 'closing3'].map((key) => (
+          <Typography key={key} variant="body1" paragraph sx={{ mb: 1 }}>
+            {t(`fairThresholds.${key}`)}
+          </Typography>
+        ))}
+      </Paper>
     </Box>
   )
 }

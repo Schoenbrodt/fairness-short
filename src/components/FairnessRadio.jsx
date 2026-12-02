@@ -14,12 +14,12 @@ export function FairnessRadio({ value, onChange, label }) {
     {
       key: 'independent',
       label: t('fairThresholds.independent'),
-      hint: t('fairThresholds.independentHint'),
+      hint: null,
     },
     {
       key: 'sameThresholds',
       label: t('fairThresholds.sameThresholds'),
-      hint: t('fairThresholds.sameThresholdsHint'),
+      hint: null,
     },
     {
       key: 'samePositiveRates',
@@ -65,13 +65,14 @@ export function FairnessRadio({ value, onChange, label }) {
                 </Typography>
                 {/* Plain-language reading of the strategy: with two groups of the same size
                     (and 100 suitable / 100 unsuitable each) a rate is the same as a count. */}
-                {/* Hints come from our own locale files and may carry <i> for emphasis. */}
-                <Typography
+                {/* Hints come from our own locale files and may carry <i> for emphasis. The two
+                    options whose name says it all carry none. */}
+                {opt.hint && <Typography
                   variant="caption"
                   color="text.secondary"
                   component="span"
                   dangerouslySetInnerHTML={{ __html: opt.hint }}
-                />
+                />}
               </Box>
             }
             sx={{ alignItems: 'flex-start', mb: 1 }}

@@ -25,58 +25,61 @@
   "intro": {
     "title": "Fairness in Hiring",
     "lede": "Should an algorithm decide who is invited to an interview?",
-    "p1": "A company uses a model that gives every application a suitability score. You are the fairness advisor and set the score from which applicants are invited — separately for the two groups or jointly.",
+    "p1": "A company uses a model that gives every application a suitability score. You are the fairness consultant and set the score from which applicants are invited — separately for the two groups or jointly.",
     "target": "The company wants to invite 80–100 people to an interview in total.",
     "note": "All people are fictional.",
-    "scoreTitle": "Suitability score and decision threshold",
+    "scoreTitle": "Suitability score and decision threshold (threshold for short)",
     "scoreText": "Score ≥ threshold → invitation. Score < threshold → no invitation."
   },
   "twoPopulations": {
     "title": "What is in the data?",
     "intro1": "200 women and 200 men apply. Each group has exactly 100 suitable applicants.",
-    "intro2": "The model assigns scores from 0 to 100. It learned from past hiring decisions in which men were favoured. Suitable men therefore receive higher scores on average than suitable women. In addition, the model has seen only few hired women: for women, it separates suitable from unsuitable applicants less well.",
+    "intro2": "The model assigns scores from 0 to 100. It learned from past hiring decisions in which men were favoured. Suitable men therefore receive higher scores on average than suitable women. In addition, the model has seen only a few hired women: for women, it separates suitable from unsuitable applicants less well.",
     "knownOutcomesTitle": "Simplification",
     "knownOutcomes": "For our data, suitability is known. In reality, it is often only known for people who were hired.",
     "taskALabel": "Task 1: Compare",
     "taskA": "At which scores are the suitable applicants, and at which the unsuitable ones? Compare men and women. What do you notice?",
     "taskBLabel": "Task 2: Predict",
-    "taskB": "Both groups get the threshold 60. Who is invited more often? Are suitable people invited equally often in both groups? Estimate and take notes. You can check on the next page.",
-    "plotHint": "Each dot is one application. Suitable applicants are on top, unsuitable ones below. Both groups share the same score axis.",
+    "taskB": "Both groups get the threshold 63. Who is invited more often? Are suitable people invited equally often in both groups? Estimate and take notes. You can check right away on the next page: both thresholds start at 63 there.",
+    "plotHint": "Each dot is one applicant. Suitable applicants are on top, unsuitable ones below. Both groups share the same score axis.",
     "xAxis": "Suitability score →",
-    "plotAria": "{{group}}: scores of suitable applications above the line, unsuitable ones below."
+    "plotAria": "{{group}}: scores of suitable applicants above the line, unsuitable ones below."
   },
   "fairThresholds": {
-    "title": "Fair Decision Thresholds!?",
+    "title": "Fair decision thresholds!?",
     "strategyQuestion": "How should the two thresholds be chosen?",
     "strategyTitle": "Strategy",
-    "strategyHint": "The five “Same …” strategies couple both sliders: move one and the other follows automatically. With “Independent thresholds for both groups”, you set them yourself.",
-    "approximateHint": "Scores are discrete. “Same positive rates”, “same true positive rates”, “same accuracies” and “same false positive rates” can therefore often only be approximated.",
+    "strategyHint": "The “Same …” strategies couple the sliders: move one and the other follows.",
+    "approximateHint": "An exact match is not possible here: several applicants often share the same score, so the number invited jumps when the threshold moves. The app picks the closest threshold; usually the groups then differ by one person.",
     "independent": "Independent thresholds for both groups",
-    "independentHint": "You set both thresholds yourself.",
     "sameThresholds": "Same decision thresholds",
-    "sameThresholdsHint": "Both groups get the same threshold.",
     "samePositiveRates": "Same positive rates",
     "samePositiveRatesHint": "The same share of applicants is invited in both groups.",
     "sameTruePositiveRates": "Same true positive rates",
     "sameTruePositiveRatesHint": "Among <i>suitable</i> applicants, the same share is invited in both groups.",
     "sameAccuracies": "Same accuracies",
-    "sameAccuraciesHint": "The same share of applicants is judged correctly in both groups (suitable ones invited, unsuitable ones rejected).",
+    "sameAccuraciesHint": "The same share of applicants is judged correctly in both groups (suitable ones invited, unsuitable ones not invited).",
     "sameFalsePositiveRates": "Same false positive rates",
     "sameFalsePositiveRatesHint": "Among <i>unsuitable</i> applicants, the same share is invited in both groups.",
     "thresholdPinkville": "Decision threshold for men",
     "thresholdGreenfield": "Decision threshold for women",
     "reset": "Reset to 63/63",
-    "totalTarget": "company target: 80–100",
+    "totalTarget": "Company target: 80–100",
     "totalOutside": "outside the target",
     "totalAccuracy": "Overall accuracy",
     "totalInside": "within the target",
     "totalInvitations": "Invited in total",
     "task1Label": "Task 1: Explore",
-    "task1": "Try the six strategies one after another. How do the invitations and the correct invitations of the two groups change?",
+    "task1": "Try the “Same …” strategies one after another. How do the invitations and the correct invitations of the two groups change?",
     "task2Label": "Task 2: Decide",
     "task2": "Which thresholds do you choose if 80–100 people in total are to be invited? Explain in a few sentences.",
     "task3Label": "Task 3: Evaluate",
-    "task3": "Is your choice fair? Who benefits, and who is disadvantaged: suitable women, suitable men or the company?"
+    "task3": "Is your choice fair? Who benefits, and who is disadvantaged: suitable women, suitable men or the company?",
+    "accuracyLimitHint": "Also, women reach at most {{women}} accuracy, men up to {{men}}: a higher accuracy for men cannot be matched for women.",
+    "closingTitle": "Food for thought",
+    "closing1": "Every strategy is fair from one perspective – and shifts the disadvantage to another group: suitable women, suitable men or the company.",
+    "closing2": "Not everything is possible at once: with 80–100 invitations, equal true positive rates and equal false positive rates cannot both be reached, because the score separates women less well.",
+    "closing3": "Which measure should be equal is therefore a value judgement, not a calculation. The root cause lies in the data the model learned from."
   },
   "about": {
     "title": "About This Learning Activity",
@@ -105,8 +108,8 @@
     "adaptationNote": "This short version adapts the idea to hiring. The study itself examines fairness in credit scoring."
   },
   "iconArray": {
-    "hint": "Each figure is one application.",
-    "ariaLabel": "{{group}}: {{total}} applications – {{tp}} correctly invited, {{fp}} unsuitable invitations, {{fn}} suitable and not invited, {{tn}} unsuitable and not invited.",
+    "hint": "Each figure is one applicant.",
+    "ariaLabel": "{{group}}: {{total}} applicants – {{tp}} correctly invited, {{fp}} false invitations, {{fn}} suitable and not invited, {{tn}} unsuitable and not invited.",
     "blockSuitable": "{{count}} suitable",
     "blockUnsuitable": "{{count}} unsuitable"
   },
@@ -116,16 +119,16 @@
     "suitable": "suitable",
     "unsuitable": "unsuitable",
     "total": "total",
-    "falseHires": "unsuitable invitations",
+    "falseHires": "false invitations",
     "accuracy": "Accuracy",
-    "accuracyHint": "share of applications judged correctly"
+    "accuracyHint": "share of applicants judged correctly"
   },
   "views": {
     "label": "Choose the view",
-    "title": "200 applications per group",
+    "title": "200 applicants per group",
     "icons": "People",
     "dots": "Dots",
-    "dotsHint": "Each dot is one application, as on page 1: suitable applicants on top, unsuitable ones below. Everyone right of the threshold, in the shaded area, is invited."
+    "dotsHint": "Each dot is one applicant, as on page 1: suitable applicants on top, unsuitable ones below. Everyone right of the threshold, in the shaded area, is invited."
   },
   "notes": {
     "label": "Your note",

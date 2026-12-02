@@ -28,7 +28,7 @@
     "p1": "Ein Unternehmen nutzt ein Modell, das jeder Bewerbung einen Eignungsscore gibt. Du bist Fairnessberater:in und legst fest, ab welchem Score eingeladen wird, für beide Gruppen getrennt oder gemeinsam.",
     "target": "Das Unternehmen möchte insgesamt 80–100 Personen zum Vorstellungsgespräch einladen.",
     "note": "Alle Personen sind fiktiv.",
-    "scoreTitle": "Eignungsscore und Entscheidungsgrenze",
+    "scoreTitle": "Eignungsscore und Entscheidungsgrenze (kurz: Grenze)",
     "scoreText": "Score ≥ Grenze → Einladung. Score < Grenze → keine Einladung."
   },
   "twoPopulations": {
@@ -40,29 +40,27 @@
     "taskALabel": "Aufgabe 1: Vergleichen",
     "taskA": "Bei welchen Scores liegen die geeigneten, bei welchen die ungeeigneten Personen? Vergleiche Männer und Frauen. Was fällt dir auf?",
     "taskBLabel": "Aufgabe 2: Vorhersagen",
-    "taskB": "Beide Gruppen bekommen die Grenze 60. Wer wird häufiger eingeladen? Werden geeignete Personen in beiden Gruppen gleich oft eingeladen? Schätze und notiere. Auf der nächsten Seite kannst du es prüfen.",
-    "plotHint": "Jeder Punkt ist eine Bewerbung. Oben stehen die geeigneten, unten die ungeeigneten Personen. Beide Gruppen haben dieselbe Score-Achse.",
+    "taskB": "Beide Gruppen bekommen die Grenze 63. Wer wird häufiger eingeladen? Werden geeignete Personen in beiden Gruppen gleich oft eingeladen? Schätze und notiere. Auf der nächsten Seite kannst du es sofort prüfen: Dort sind beide Grenzen auf 63 eingestellt.",
+    "plotHint": "Jeder Punkt ist eine Person. Oben stehen die geeigneten, unten die ungeeigneten Personen. Beide Gruppen haben dieselbe Score-Achse.",
     "xAxis": "Eignungsscore →",
-    "plotAria": "{{group}}: Scores der geeigneten Bewerbungen über der Linie, der ungeeigneten darunter."
+    "plotAria": "{{group}}: Scores der geeigneten Personen über der Linie, der ungeeigneten darunter."
   },
   "fairThresholds": {
     "title": "Faire Entscheidungsgrenzen!?",
     "strategyQuestion": "Wie sollen die beiden Grenzen gewählt werden?",
     "strategyTitle": "Strategie",
-    "strategyHint": "Die fünf „Gleiche …“-Strategien koppeln beide Slider: Wenn du einen verschiebst, passt sich der andere automatisch an. Bei „Eigene Grenzen für beide Gruppen“ stellst du sie selbst ein.",
-    "approximateHint": "Die Scores sind diskret. „Gleiche Positivraten“, „Gleiche Richtig-Positiv-Raten“, „Gleiche Genauigkeiten“ und „Gleiche Falsch-Positiv-Raten“ sind deshalb oft nur näherungsweise erreichbar.",
+    "strategyHint": "Die „Gleiche …“-Strategien koppeln die Slider: Verschiebst du einen, folgt der andere.",
+    "approximateHint": "Exakt gleich geht hier nicht: Oft haben mehrere Personen denselben Score, deshalb ändert sich die Zahl der Eingeladenen beim Verschieben der Grenze sprunghaft. Die App wählt die Grenze, die am nächsten herankommt; meist weichen die Gruppen dann um eine Person ab.",
     "independent": "Eigene Grenzen für beide Gruppen",
-    "independentHint": "Du stellst beide Grenzen selbst ein.",
     "sameThresholds": "Gleiche Entscheidungsgrenzen",
-    "sameThresholdsHint": "Für beide Gruppen gilt dieselbe Grenze.",
     "samePositiveRates": "Gleiche Positivraten",
-    "samePositiveRatesHint": "In beiden Gruppen wird derselbe Anteil der Bewerbungen eingeladen.",
+    "samePositiveRatesHint": "In beiden Gruppen wird derselbe Anteil der Personen eingeladen.",
     "sameTruePositiveRates": "Gleiche Richtig-Positiv-Raten",
-    "sameTruePositiveRatesHint": "Unter den <i>geeigneten</i> Bewerbungen wird in beiden Gruppen derselbe Anteil eingeladen.",
+    "sameTruePositiveRatesHint": "Unter den <i>geeigneten</i> Personen wird in beiden Gruppen derselbe Anteil eingeladen.",
     "sameAccuracies": "Gleiche Genauigkeiten",
-    "sameAccuraciesHint": "In beiden Gruppen wird derselbe Anteil der Bewerbungen richtig eingeschätzt (Geeignete eingeladen, Ungeeignete nicht eingeladen).",
+    "sameAccuraciesHint": "In beiden Gruppen wird derselbe Anteil der Personen richtig eingeschätzt (Geeignete eingeladen, Ungeeignete nicht eingeladen).",
     "sameFalsePositiveRates": "Gleiche Falsch-Positiv-Raten",
-    "sameFalsePositiveRatesHint": "Unter den <i>ungeeigneten</i> Bewerbungen wird in beiden Gruppen derselbe Anteil eingeladen.",
+    "sameFalsePositiveRatesHint": "Unter den <i>ungeeigneten</i> Personen wird in beiden Gruppen derselbe Anteil eingeladen.",
     "thresholdPinkville": "Entscheidungsgrenze für Männer",
     "thresholdGreenfield": "Entscheidungsgrenze für Frauen",
     "reset": "Auf 63/63 zurücksetzen",
@@ -72,11 +70,16 @@
     "totalInside": "im Zielbereich",
     "totalInvitations": "Insgesamt eingeladen",
     "task1Label": "Aufgabe 1: Ausprobieren",
-    "task1": "Wähle nacheinander die sechs Strategien. Wie verändern sich die Einladungen und die richtigen Einladungen der beiden Gruppen?",
+    "task1": "Probiere die „Gleiche …“-Strategien nacheinander aus. Wie verändern sich die Einladungen und die richtigen Einladungen der beiden Gruppen?",
     "task2Label": "Aufgabe 2: Entscheiden",
     "task2": "Welche Grenzen wählst du, wenn insgesamt 80–100 Personen eingeladen werden sollen? Begründe in wenigen Sätzen.",
     "task3Label": "Aufgabe 3: Beurteilen",
-    "task3": "Ist deine Wahl fair? Wer profitiert davon, wer wird benachteiligt: geeignete Frauen, geeignete Männer oder das Unternehmen?"
+    "task3": "Ist deine Wahl fair? Wer profitiert davon, wer wird benachteiligt: geeignete Frauen, geeignete Männer oder das Unternehmen?",
+    "accuracyLimitHint": "Außerdem erreichen Frauen höchstens {{women}} Genauigkeit, Männer bis zu {{men}}: Eine höhere Genauigkeit der Männer lässt sich bei Frauen nicht nachbilden.",
+    "closingTitle": "Zum Weiterdenken",
+    "closing1": "Jede Strategie ist aus einer Perspektive fair – und verschiebt die Nachteile auf eine andere Gruppe: auf geeignete Frauen, geeignete Männer oder das Unternehmen.",
+    "closing2": "Nicht alles geht zugleich: Bei 80–100 Einladungen lassen sich gleiche Richtig-Positiv-Raten und gleiche Falsch-Positiv-Raten nicht gleichzeitig erreichen, weil der Score bei Frauen schlechter trennt.",
+    "closing3": "Welche Kennzahl gleich sein soll, ist deshalb ein Werturteil, keine Rechenaufgabe. Die eigentliche Ursache liegt in den Daten, aus denen das Modell gelernt hat."
   },
   "about": {
     "title": "Über diese Lernaktivität",
@@ -105,8 +108,8 @@
     "adaptationNote": "Diese Kurzfassung überträgt die Idee auf die Personalauswahl. Die Studie selbst untersucht Fairness in der Kreditvergabe."
   },
   "iconArray": {
-    "hint": "Jede Figur steht für eine Bewerbung.",
-    "ariaLabel": "{{group}}: {{total}} Bewerbungen – {{tp}} richtig eingeladen, {{fp}} Fehleinladungen, {{fn}} geeignet und nicht eingeladen, {{tn}} ungeeignet und nicht eingeladen.",
+    "hint": "Jede Figur steht für eine Person.",
+    "ariaLabel": "{{group}}: {{total}} Personen – {{tp}} richtig eingeladen, {{fp}} Fehleinladungen, {{fn}} geeignet und nicht eingeladen, {{tn}} ungeeignet und nicht eingeladen.",
     "blockSuitable": "{{count}} geeignete",
     "blockUnsuitable": "{{count}} ungeeignete"
   },
@@ -118,14 +121,14 @@
     "total": "zusammen",
     "falseHires": "Fehleinladungen",
     "accuracy": "Genauigkeit",
-    "accuracyHint": "Anteil richtig eingeschätzter Bewerbungen"
+    "accuracyHint": "Anteil richtig eingeschätzter Personen"
   },
   "views": {
     "label": "Darstellung wählen",
-    "title": "200 Bewerbungen pro Gruppe",
+    "title": "200 Personen pro Gruppe",
     "icons": "Personen",
     "dots": "Punkte",
-    "dotsHint": "Jeder Punkt ist eine Bewerbung – wie auf Seite 1: oben die geeigneten, unten die ungeeigneten Personen. Wer rechts der Grenze im hinterlegten Bereich liegt, wird eingeladen."
+    "dotsHint": "Jeder Punkt ist eine Person – wie auf Seite 1: oben die geeigneten, unten die ungeeigneten. Wer rechts der Grenze im hinterlegten Bereich liegt, wird eingeladen."
   },
   "notes": {
     "label": "Deine Notiz",
