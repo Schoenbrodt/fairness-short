@@ -52,7 +52,7 @@
     "strategyHint": "The “Same …” strategies couple the sliders: move one and the other follows.",
     "approximateHint": "An exact match is not possible here: several applicants often share the same score, so the number invited jumps when the threshold moves. The app picks the closest threshold; usually the groups then differ by one person.",
     "independent": "Independent thresholds for both groups",
-    "sameThresholds": "Same decision thresholds",
+    "sameThresholds": "Same thresholds",
     "samePositiveRates": "Same positive rates",
     "samePositiveRatesHint": "The same share of applicants is invited in both groups.",
     "sameTruePositiveRates": "Same true positive rates",
@@ -79,7 +79,8 @@
     "closingTitle": "Food for thought",
     "closing1": "Every strategy is fair from one perspective – and shifts the disadvantage to another group: suitable women, suitable men or the company.",
     "closing2": "Not everything is possible at once: with 80–100 invitations, equal true positive rates and equal false positive rates cannot both be reached, because the score separates women less well.",
-    "closing3": "Which measure should be equal is therefore a value judgement, not a calculation. The root cause lies in the data the model learned from."
+    "closing3": "Which measure should be equal is therefore a value judgement, not a calculation. The root cause lies in the data the model learned from.",
+    "toTasks": "To notes ↓"
   },
   "about": {
     "title": "About This Learning Activity",

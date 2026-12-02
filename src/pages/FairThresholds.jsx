@@ -173,6 +173,24 @@ export default function FairThresholds() {
         {t('intro.scoreText')}
       </Typography>
 
+      {/* Task 1 in one line where the work happens; the full tasks and notes stay below. */}
+      <Alert
+        severity="info"
+        icon={false}
+        className="no-print"
+        sx={{ mb: 2 }}
+        action={
+          <Button
+            size="small"
+            onClick={() => document.getElementById('tasks')?.scrollIntoView({ behavior: 'smooth' })}
+          >
+            {t('fairThresholds.toTasks')}
+          </Button>
+        }
+      >
+        <strong>{t('fairThresholds.task1Label')}:</strong> {t('fairThresholds.task1')}
+      </Alert>
+
       {/* The strategy decides how the sliders behave, so it sits right above them, as wide
           as the slider row below. */}
       <Box sx={{ display: 'flex', justifyContent: 'center', my: 2 }}>
@@ -365,7 +383,7 @@ export default function FairThresholds() {
       </Box>
 
 
-      <Typography variant="h5" sx={{ mt: 4 }}>
+      <Typography id="tasks" variant="h5" sx={{ mt: 4, scrollMarginTop: 16 }}>
         {t('common.tasks')}
       </Typography>
       <NotesActions />
