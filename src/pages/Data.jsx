@@ -10,8 +10,7 @@ import { loadCsv } from '../utils/loadData'
 import { getDisplayData, getOutcomeLabel } from '../utils/translateData'
 import { GROUP_COLORS } from '../palette'
 import { MirroredDotPlot } from '../components/MirroredDotPlot'
-import { Notes, NotesActions } from '../components/Notes'
-import { TaskBox } from '../components/TaskBox'
+import { TaskList } from '../components/TaskList'
 
 /**
  * Step 1: the framing (guiding question + decision rule) and the data
@@ -101,6 +100,15 @@ export default function Data() {
             <Typography variant="body2">{t('twoPopulations.knownOutcomes')}</Typography>
           </Paper>
 
+          <TaskList
+            items={['A', 'B'].map((key) => ({
+              label: t(`twoPopulations.task${key}Label`),
+              text: t(`twoPopulations.task${key}`),
+            }))}
+            noteId="groups"
+            legacyNoteIds={['groups-a', 'groups-b']}
+          />
+
           {/* One card, the two groups one below the other on the same x axis, so the
               positions of the suitable and unsuitable applicants can be compared directly. */}
           <Card sx={{ my: 2 }}>
@@ -132,24 +140,6 @@ export default function Data() {
             </CardContent>
           </Card>
 
-          <Typography variant="h5" sx={{ mt: 4 }}>
-            {t('common.tasks')}
-          </Typography>
-          <NotesActions />
-
-          <TaskBox label={t('twoPopulations.taskALabel')} icon="pencil-alt">
-            <Typography variant="body2" paragraph>
-              {t('twoPopulations.taskA')}
-            </Typography>
-            <Notes id="groups-a" />
-          </TaskBox>
-
-          <TaskBox label={t('twoPopulations.taskBLabel')} icon="pencil-alt">
-            <Typography variant="body2" paragraph>
-              {t('twoPopulations.taskB')}
-            </Typography>
-            <Notes id="groups-b" />
-          </TaskBox>
         </>
       )}
     </Box>

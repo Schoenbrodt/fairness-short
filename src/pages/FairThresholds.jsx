@@ -22,8 +22,7 @@ import { MirroredDotPlot } from '../components/MirroredDotPlot'
 import { ClassSummary } from '../components/ClassSummary'
 import { FairnessRadio } from '../components/FairnessRadio'
 import { IconArray } from '../components/IconArray'
-import { Notes, NotesActions } from '../components/Notes'
-import { TaskBox } from '../components/TaskBox'
+import { TaskList } from '../components/TaskList'
 import { ThresholdSlider } from '../components/ThresholdSlider'
 
 // At 63/63 the company invites 89 people, inside its target of 80–100 (intro text), and
@@ -173,23 +172,15 @@ export default function FairThresholds() {
         {t('intro.scoreText')}
       </Typography>
 
-      {/* Task 1 in one line where the work happens; the full tasks and notes stay below. */}
-      <Alert
-        severity="info"
-        icon={false}
-        className="no-print"
-        sx={{ mb: 2 }}
-        action={
-          <Button
-            size="small"
-            onClick={() => document.getElementById('tasks')?.scrollIntoView({ behavior: 'smooth' })}
-          >
-            {t('fairThresholds.toTasks')}
-          </Button>
-        }
-      >
-        <strong>{t('fairThresholds.task1Label')}:</strong> {t('fairThresholds.task1')}
-      </Alert>
+      {/* The tasks sit above the controls they are about. */}
+      <TaskList
+        items={[1, 2, 3].map((n) => ({
+          label: t(`fairThresholds.task${n}Label`),
+          text: t(`fairThresholds.task${n}`),
+        }))}
+        noteId="thresholds"
+        legacyNoteIds={['thresholds-1', 'thresholds-2', 'thresholds-3']}
+      />
 
       {/* The strategy decides how the sliders behave, so it sits right above them, as wide
           as the slider row below. */}
@@ -336,9 +327,13 @@ export default function FairThresholds() {
               <ToggleButton value="dots">{t('views.dots')}</ToggleButton>
             </ToggleButtonGroup>
           </Box>
-          <Typography variant="body2" color="text.secondary">
-            {view === 'icons' ? t('iconArray.hint') : t('views.dotsHint')}
-          </Typography>
+          {/* The people view explains itself (heading + block captions); the dot view needs
+              its reading hint (mirroring, shaded invited side). */}
+          {view === 'dots' && (
+            <Typography variant="body2" color="text.secondary">
+              {t('views.dotsHint')}
+            </Typography>
+          )}
         </Box>
 
         {groups.map((group, index) => (
@@ -383,31 +378,6 @@ export default function FairThresholds() {
       </Box>
 
 
-      <Typography id="tasks" variant="h5" sx={{ mt: 4, scrollMarginTop: 16 }}>
-        {t('common.tasks')}
-      </Typography>
-      <NotesActions />
-
-      <TaskBox label={t('fairThresholds.task1Label')} icon="comments">
-        <Typography variant="body2" paragraph>
-          {t('fairThresholds.task1')}
-        </Typography>
-        <Notes id="thresholds-1" />
-      </TaskBox>
-
-      <TaskBox label={t('fairThresholds.task2Label')} icon="pencil-alt">
-        <Typography variant="body2" paragraph>
-          {t('fairThresholds.task2')}
-        </Typography>
-        <Notes id="thresholds-2" />
-      </TaskBox>
-
-      <TaskBox label={t('fairThresholds.task3Label')} icon="pencil-alt">
-        <Typography variant="body2" paragraph>
-          {t('fairThresholds.task3')}
-        </Typography>
-        <Notes id="thresholds-3" />
-      </TaskBox>
 
       {/* A short closing so the page does not end on an open task: the key insight of the
           activity, for learners working without a teacher. */}

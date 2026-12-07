@@ -102,7 +102,7 @@ look the same.
 
 ## Notes and printing
 
-Each task on the groups and thresholds pages has a short notes field. Notes are stored locally
+The tasks on the groups and thresholds pages are listed as a), b), c) in one box above the interactive part. The notes field is collapsed by default (workshops note on paper) and opens with „Notizen in der App machen“. Notes are stored locally
 under `fairness.notes.*`; nothing is sent to a server. The task section has **Drucken / PDF**
 (uses the browser print dialog) and **Notizen löschen** (removes all notes on this device). In
 print mode the header, navigation and note inputs are hidden and the notes are printed with the

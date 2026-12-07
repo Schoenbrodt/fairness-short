@@ -37,9 +37,9 @@
     "intro2": "The model assigns scores from 0 to 100. It learned from past hiring decisions in which men were favoured. Suitable men therefore receive higher scores on average than suitable women. In addition, the model has seen only a few hired women: for women, it separates suitable from unsuitable applicants less well.",
     "knownOutcomesTitle": "Simplification",
     "knownOutcomes": "For our data, suitability is known. In reality, it is often only known for people who were hired.",
-    "taskALabel": "Task 1: Compare",
+    "taskALabel": "Compare",
     "taskA": "At which scores are the suitable applicants, and at which the unsuitable ones? Compare men and women. What do you notice?",
-    "taskBLabel": "Task 2: Predict",
+    "taskBLabel": "Predict",
     "taskB": "Both groups get the threshold 63. Who is invited more often? Are suitable people invited equally often in both groups? Estimate and take notes. You can check right away on the next page: both thresholds start at 63 there.",
     "plotHint": "Each dot is one applicant. Suitable applicants are on top, unsuitable ones below. Both groups share the same score axis.",
     "xAxis": "Suitability score →",
@@ -69,18 +69,17 @@
     "totalAccuracy": "Overall accuracy",
     "totalInside": "within the target",
     "totalInvitations": "Invited in total",
-    "task1Label": "Task 1: Explore",
+    "task1Label": "Explore",
     "task1": "Try the “Same …” strategies one after another. How do the invitations and the correct invitations of the two groups change?",
-    "task2Label": "Task 2: Decide",
+    "task2Label": "Decide",
     "task2": "Which thresholds do you choose if 80–100 people in total are to be invited? Explain in a few sentences.",
-    "task3Label": "Task 3: Evaluate",
+    "task3Label": "Evaluate",
     "task3": "Is your choice fair? Who benefits, and who is disadvantaged: suitable women, suitable men or the company?",
     "accuracyLimitHint": "Also, women reach at most {{women}} accuracy, men up to {{men}}: a higher accuracy for men cannot be matched for women.",
     "closingTitle": "Food for thought",
     "closing1": "Every strategy is fair from one perspective – and shifts the disadvantage to another group: suitable women, suitable men or the company.",
     "closing2": "Not everything is possible at once: with 80–100 invitations, equal true positive rates and equal false positive rates cannot both be reached, because the score separates women less well.",
-    "closing3": "Which measure should be equal is therefore a value judgement, not a calculation. The root cause lies in the data the model learned from.",
-    "toTasks": "To notes ↓"
+    "closing3": "Which measure should be equal is therefore a value judgement, not a calculation."
   },
   "about": {
     "title": "About This Learning Activity",
@@ -109,7 +108,6 @@
     "adaptationNote": "This short version adapts the idea to hiring. The study itself examines fairness in credit scoring."
   },
   "iconArray": {
-    "hint": "Each figure is one applicant.",
     "ariaLabel": "{{group}}: {{total}} applicants – {{tp}} correctly invited, {{fp}} false invitations, {{fn}} suitable and not invited, {{tn}} unsuitable and not invited.",
     "blockSuitable": "{{count}} suitable",
     "blockUnsuitable": "{{count}} unsuitable"
@@ -137,6 +135,7 @@
     "print": "Print / PDF",
     "clear": "Clear notes",
     "confirmClear": "Delete all notes on this device?",
-    "printHint": "Printing includes the current charts and your notes."
+    "printHint": "Printing includes the current charts and your notes.",
+    "open": "Take notes in the app"
   }
 }

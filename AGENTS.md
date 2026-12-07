@@ -30,9 +30,9 @@ automated hiring. It keeps two pages of the larger app:
    „Zum Weiterdenken“ box after task 3. Wording: „Person“/„applicant“ for people (figures, dots,
    counts), „Bewerbung“/„application“ only for what the model scores; „Entscheidungsgrenze“ in
    labels, „Grenze“ in running text (defined on page 1). Page order: title, the rule as one line (page 1 tells the story; do
-   not repeat it), strategy card
+   not repeat it), task box, strategy card
    (each option carries a plain-language hint, e.g. „Gleiche Positivraten“ = equally many
-   invitations), slider cards, total banner, icon array / dot plots, tasks. Keep the strategy above the sliders: it decides how they behave. The page shows
+   invitations), slider cards, total banner, icon array / dot plots, closing box. Keep the strategy above the sliders: it decides how they behave. The page shows
    absolute counts on purpose; the rates remain the targets of the „Gleiche …“ strategies. Both sliders stay movable: under a
    “same …” strategy the slider the learner moves drives the other group, so neither group is
    subordinate (do not re-disable the women's slider). Below the cards a
@@ -82,8 +82,11 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   `.notes-input` and `.notes-print` in sync.
 - `src/pages/` — one page per route.
   `Data.jsx` renders the framing first and the distributions/tasks only once the CSV is loaded, so
-  the intro is visible while the data arrives. The note ids (`groups-a`, `groups-b`) are kept
-  stable so existing notes survive the merge of the old two pages.
+  the intro is visible while the data arrives. Each page shows its tasks as a), b), c) in one
+  box (`TaskList`) above the interactive part (page 1: above the plot; page 2: above the strategy
+  card). Learners usually note on paper, so the notes field is collapsed behind „Notizen in der
+  App machen“ and opens by itself when a note exists; print and clear sit inside it. One notes field (`groups`, `thresholds`); the old per-task note ids are
+  passed as `legacyNoteIds` and merged once, so notes typed earlier survive.
   `FairThresholds.jsx` holds both thresholds as state and links them through
   `linkThresholds` from `utils/calculateMetrics.js`; it keeps the sliders and the per-group
   metrics in the top card row and only

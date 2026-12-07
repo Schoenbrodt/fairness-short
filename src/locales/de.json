@@ -37,9 +37,9 @@
     "intro2": "Das Modell vergibt Scores von 0 bis 100. Es hat aus früheren Einstellungen gelernt, in denen Männer bevorzugt wurden. Geeignete Männer erhalten deshalb im Schnitt höhere Scores als geeignete Frauen. Außerdem hat das Modell nur wenige eingestellte Frauen gesehen: Bei Frauen unterscheidet es geeignete und ungeeignete Personen schlechter.",
     "knownOutcomesTitle": "Vereinfachung",
     "knownOutcomes": "Für unsere Daten ist die Eignung bekannt. In der Realität kennt man sie oft nur bei eingestellten Personen.",
-    "taskALabel": "Aufgabe 1: Vergleichen",
+    "taskALabel": "Vergleichen",
     "taskA": "Bei welchen Scores liegen die geeigneten, bei welchen die ungeeigneten Personen? Vergleiche Männer und Frauen. Was fällt dir auf?",
-    "taskBLabel": "Aufgabe 2: Vorhersagen",
+    "taskBLabel": "Vorhersagen",
     "taskB": "Beide Gruppen bekommen die Grenze 63. Wer wird häufiger eingeladen? Werden geeignete Personen in beiden Gruppen gleich oft eingeladen? Schätze und notiere. Auf der nächsten Seite kannst du es sofort prüfen: Dort sind beide Grenzen auf 63 eingestellt.",
     "plotHint": "Jeder Punkt ist eine Person. Oben stehen die geeigneten, unten die ungeeigneten Personen. Beide Gruppen haben dieselbe Score-Achse.",
     "xAxis": "Eignungsscore →",
@@ -69,18 +69,17 @@
     "totalAccuracy": "Genauigkeit insgesamt",
     "totalInside": "im Zielbereich",
     "totalInvitations": "Insgesamt eingeladen",
-    "task1Label": "Aufgabe 1: Ausprobieren",
+    "task1Label": "Ausprobieren",
     "task1": "Probiere die „Gleiche …“-Strategien nacheinander aus. Wie verändern sich die Einladungen und die richtigen Einladungen der beiden Gruppen?",
-    "task2Label": "Aufgabe 2: Entscheiden",
+    "task2Label": "Entscheiden",
     "task2": "Welche Grenzen wählst du, wenn insgesamt 80–100 Personen eingeladen werden sollen? Begründe in wenigen Sätzen.",
-    "task3Label": "Aufgabe 3: Beurteilen",
+    "task3Label": "Beurteilen",
     "task3": "Ist deine Wahl fair? Wer profitiert davon, wer wird benachteiligt: geeignete Frauen, geeignete Männer oder das Unternehmen?",
     "accuracyLimitHint": "Außerdem erreichen Frauen höchstens {{women}} Genauigkeit, Männer bis zu {{men}}: Eine höhere Genauigkeit der Männer lässt sich bei Frauen nicht nachbilden.",
     "closingTitle": "Zum Weiterdenken",
     "closing1": "Jede Strategie ist aus einer Perspektive fair – und verschiebt die Nachteile auf eine andere Gruppe: auf geeignete Frauen, geeignete Männer oder das Unternehmen.",
     "closing2": "Nicht alles geht zugleich: Bei 80–100 Einladungen lassen sich gleiche Richtig-Positiv-Raten und gleiche Falsch-Positiv-Raten nicht gleichzeitig erreichen, weil der Score bei Frauen schlechter trennt.",
-    "closing3": "Welche Kennzahl gleich sein soll, ist deshalb ein Werturteil, keine Rechenaufgabe. Die eigentliche Ursache liegt in den Daten, aus denen das Modell gelernt hat.",
-    "toTasks": "Zu den Notizen ↓"
+    "closing3": "Welche Kennzahl gleich sein soll, ist deshalb ein Werturteil, keine Rechenaufgabe."
   },
   "about": {
     "title": "Über diese Lernaktivität",
@@ -109,7 +108,6 @@
     "adaptationNote": "Diese Kurzfassung überträgt die Idee auf die Personalauswahl. Die Studie selbst untersucht Fairness in der Kreditvergabe."
   },
   "iconArray": {
-    "hint": "Jede Figur steht für eine Person.",
     "ariaLabel": "{{group}}: {{total}} Personen – {{tp}} richtig eingeladen, {{fp}} Fehleinladungen, {{fn}} geeignet und nicht eingeladen, {{tn}} ungeeignet und nicht eingeladen.",
     "blockSuitable": "{{count}} geeignete",
     "blockUnsuitable": "{{count}} ungeeignete"
@@ -137,6 +135,7 @@
     "print": "Drucken / PDF",
     "clear": "Notizen löschen",
     "confirmClear": "Alle Notizen auf diesem Gerät löschen?",
-    "printHint": "Beim Drucken werden die aktuellen Grafiken und deine Notizen ausgegeben."
+    "printHint": "Beim Drucken werden die aktuellen Grafiken und deine Notizen ausgegeben.",
+    "open": "Notizen in der App machen"
   }
 }

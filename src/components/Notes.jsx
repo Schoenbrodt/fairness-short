@@ -31,13 +31,35 @@ function writeNote(key, value) {
   }
 }
 
-export function Notes({ id, label, rows = 3 }) {
+/**
+ * `legacyIds`: notes from the time when each task had its own field. If the combined note is
+ * still empty, their texts are joined into it (with their letters), so nothing typed is lost.
+ */
+function initialNote(id, legacyIds) {
+  const current = readNote(id)
+  if (current || legacyIds.length === 0) return current
+  const parts = legacyIds
+    .map((legacyId, index) => [String.fromCharCode(97 + index), readNote(legacyId)])
+    .filter(([, value]) => value.trim() !== '')
+    .map(([letter, value]) => `${letter}) ${value}`)
+  return parts.join('\n\n')
+}
+
+/** Whether a (combined) note already holds text, e.g. to open a collapsed notes field. */
+export function hasNote(id, legacyIds = []) {
+  return initialNote(id, legacyIds).trim() !== ''
+}
+
+export function Notes({ id, label, rows = 3, legacyIds = [] }) {
   const { t } = useTranslation()
-  const [text, setText] = useState(() => readNote(id))
+  const [text, setText] = useState(() => initialNote(id, legacyIds))
 
   const handleChange = (event) => {
     setText(event.target.value)
     writeNote(id, event.target.value)
+    // Once the combined note is edited, the old per-task notes are retired, so emptying the
+    // field does not bring them back on the next visit.
+    legacyIds.forEach((legacyId) => writeNote(legacyId, ''))
   }
 
   return (
