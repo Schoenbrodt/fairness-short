@@ -128,6 +128,10 @@ export default function About() {
         </Box>
       </Paper>
 
+      <Typography variant="body2" color="text.secondary" paragraph sx={{ mb: 3 }}>
+        {t('about.adaptationNote')}
+      </Typography>
+
       <Paper
         elevation={0}
         sx={{ mb: 4, p: { xs: 2.5, sm: 3 }, border: '1px solid', borderColor: 'divider', borderRadius: 3 }}
@@ -169,9 +173,6 @@ export default function About() {
         </Box>
       </Paper>
 
-      <Typography variant="body2" color="text.secondary" paragraph>
-        {t('about.adaptationNote')}
-      </Typography>
 
       <Typography variant="h5" gutterBottom>
         {t('about.imprintTitle')}
