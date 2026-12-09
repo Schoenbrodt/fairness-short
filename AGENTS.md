@@ -160,26 +160,8 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   teaching copy and the 5-minute design. The quality brake is `fp` / „Fehleinladungen“
   (invited although unsuitable). Use “Einladung zum Vorstellungsgespräch”, not “Stellenangebot”:
   the threshold produces interview invitations, and suitability is only settled later.
-- The About page contains the licence, authors, the adaptation note and the legal
-  notice/privacy text. Before a public deployment, check that the imprint details are still
-  correct for the target domain.
-
-## Testing
-
-`npm test` runs `node --test src/utils/*.test.js`. The suite covers the dataset shape (400 rows,
-200 per group, 100/100 outcomes), the confusion matrix at threshold 70, the group totals, empty groups, threshold search
-(exact/approximate, tie-breaks, range), icon-array classification and ordering, and locale
-formatting. Add a test for any change to `calculateMetrics`, `findThresholdForMetric`,
-`translateData`, `classify`, `linkThresholds` or `format`.
-
-## Mobile
-
-The layout is checked at 320, 390, 768 and 1440 px. Headings use `clamp()` sizes plus
-`overflowWrap`/`hyphens` so long German words are not clipped; any grid child that contains a
-table needs `minWidth: 0`, otherwise the table's min-content width pushes the page sideways. The
-icon array drops to 12 columns below `sm`.
-
-## Notes and sharing
-
-The Notes fields are local-only. If you add a backend or analytics later, update the privacy
-text on the About page at the same time.
+- The About page contains the further articles and learning environments (grouped by where
+  fairness is addressed: post-processing, fairness measures), the adaptation note, the imprint
+  and the privacy text. Authors, licence and funding are no longer listed there; the footer
+  carries the copyright and the CC-BY 4.0 licence. Before a public deployment, check that the
+  imprint details are still correct for the target domain.

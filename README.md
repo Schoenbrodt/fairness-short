@@ -27,7 +27,7 @@ npm run preview   # http://localhost:4174/
 | `/#/de` / `/#/en` | Entry and data: fairness question, decision rule, both distributions |
 | `/#/de/groups` / `/#/en/groups` | Redirect to `/#/de` (the page was split off in an earlier version) |
 | `/#/de/thresholds` / `/#/en/thresholds` | Fair hiring thresholds |
-| `/#/de/about` / `/#/en/about` | Article, authors, licence, funding |
+| `/#/de/about` / `/#/en/about` | Further articles and learning environments, imprint, privacy |
 
 The language comes from the URL. It is remembered in `localStorage` under `fairness.lang`.
 `<html lang>` and the document title follow the active language.

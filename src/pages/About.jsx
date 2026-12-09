@@ -11,8 +11,16 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 
 const ARTICLE_URL = 'https://onlinelibrary.wiley.com/doi/epdf/10.1111/test.70016'
 const DOI_URL = 'https://doi.org/10.1111/test.70016'
+// Further reading, grouped by where fairness is addressed (see the talk's starting points).
+const MEASURES_URL = 'https://iase-pub.org/conference_proceedings/IASECP/article/view/499/492'
+const MEASURES_DOI = '10.52041/iase25.147'
 
-const authors = ['about.author1', 'about.author2', 'about.author3', 'about.author4']
+const overlineSx = {
+  color: 'primary.main',
+  fontWeight: 700,
+  letterSpacing: 1.2,
+  fontSize: '0.7rem',
+}
 
 export default function About() {
   const { t } = useTranslation()
@@ -28,11 +36,18 @@ export default function About() {
         {t('about.shortVersionNote')}
       </Typography>
 
+      <Typography variant="h5" gutterBottom sx={{ mt: 3 }}>
+        {t('about.readingTitle')}
+      </Typography>
+      <Typography variant="body2" color="text.secondary" paragraph>
+        {t('about.readingIntro')}
+      </Typography>
+
       <Paper
         elevation={0}
         sx={{
-          mt: 3,
-          mb: 4,
+          mt: 2,
+          mb: 3,
           border: '1px solid',
           borderColor: 'divider',
           borderRadius: 3,
@@ -72,16 +87,8 @@ export default function About() {
           </Link>
 
           <Box sx={{ p: { xs: 2.5, sm: 3 }, flex: 1 }}>
-            <Typography
-              variant="overline"
-              sx={{
-                color: 'primary.main',
-                fontWeight: 700,
-                letterSpacing: 1.2,
-                fontSize: '0.7rem',
-              }}
-            >
-              {t('about.articleTitle')}
+            <Typography variant="overline" sx={overlineSx}>
+              {t('about.postprocessingLabel')}
             </Typography>
             <Typography
               variant="body2"
@@ -121,48 +128,50 @@ export default function About() {
         </Box>
       </Paper>
 
+      <Paper
+        elevation={0}
+        sx={{ mb: 4, p: { xs: 2.5, sm: 3 }, border: '1px solid', borderColor: 'divider', borderRadius: 3 }}
+      >
+        <Typography variant="overline" sx={overlineSx}>
+          {t('about.measuresLabel')}
+        </Typography>
+        <Typography variant="body2" sx={{ mt: 1, color: 'text.secondary' }}>
+          {t('about.measuresDescription')}
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ mt: 1.5, fontStyle: 'italic', color: 'text.primary', lineHeight: 1.6 }}
+          dangerouslySetInnerHTML={{ __html: t('about.measuresCitation') }}
+        />
+        <Box sx={{ mt: 2, display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap' }}>
+          <Button
+            variant="contained"
+            size="small"
+            color="primary"
+            endIcon={<OpenInNewIcon />}
+            href={MEASURES_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('about.readArticle')}
+          </Button>
+          <Typography variant="caption" color="text.secondary">
+            DOI:{' '}
+            <Link
+              href={`https://doi.org/${MEASURES_DOI}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{ color: 'primary.main' }}
+            >
+              {MEASURES_DOI}
+            </Link>
+          </Typography>
+        </Box>
+      </Paper>
+
       <Typography variant="body2" color="text.secondary" paragraph>
         {t('about.adaptationNote')}
       </Typography>
-
-      <Typography variant="h5" gutterBottom>
-        {t('about.goalTitle')}
-      </Typography>
-      <Typography variant="body1" paragraph>
-        {t('about.goalText')}
-      </Typography>
-
-      <Typography variant="h5" gutterBottom>
-        {t('about.authorsTitle')}
-      </Typography>
-      <Box component="ul" sx={{ pl: 3, my: 1 }}>
-        {authors.map((key) => (
-          <Typography component="li" variant="body2" key={key} sx={{ mb: 0.5 }}>
-            {t(key)}
-          </Typography>
-        ))}
-      </Box>
-
-      <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: 3, my: 4 }}>
-        <Paper elevation={0} sx={{ flex: 1, p: 2.5, border: '1px solid', borderColor: 'divider' }}>
-          <Typography variant="h6" gutterBottom>
-            {t('about.fundingTitle')}
-          </Typography>
-          <Typography variant="body2" color="text.secondary">
-            {t('about.fundingText')}
-          </Typography>
-        </Paper>
-        <Paper elevation={0} sx={{ flex: 1, p: 2.5, border: '1px solid', borderColor: 'divider' }}>
-          <Typography variant="h6" gutterBottom>
-            {t('about.licenseTitle')}
-          </Typography>
-          <Typography
-            variant="body2"
-            color="text.secondary"
-            dangerouslySetInnerHTML={{ __html: t('about.licenseText') }}
-          />
-        </Paper>
-      </Box>
 
       <Typography variant="h5" gutterBottom>
         {t('about.imprintTitle')}

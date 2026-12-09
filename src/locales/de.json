@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Fairness in der Personalauswahl",
-    "footer": "Copyright © 2024–2026, Sarah Schönbrodt, Steffen Schneider, Susanne Podworny, Thomas Camminady. Licensed under CC-BY 4.0.",
+    "footer": "Copyright © 2026, Sarah Schönbrodt, Clara Müller, Steffen Schneider. Licensed under CC-BY 4.0.",
     "language": "Sprache",
     "switchLang": "English"
   },
@@ -83,29 +83,23 @@
   },
   "about": {
     "title": "Über diese Lernaktivität",
-    "articleTitle": "Wissenschaftlicher Artikel",
     "articleDescription": "Die zugrunde liegende Lernaktivität basiert auf dem folgenden begutachteten Artikel zur Kreditvergabe, veröffentlicht in <i>Teaching Statistics</i>:",
     "articleCitation": "Schönbrodt, S., Schneider, S., Podworny, S., & Camminady, T. (2026). A learning activity on fairness in data-driven algorithmic decision-making systems. <i>Teaching Statistics</i>, 48, 33–44.",
     "readArticle": "Artikel lesen",
     "articleAlt": "Titelbild des Artikels",
-    "goalTitle": "Ziel",
-    "goalText": "Diese Kurzfassung konzentriert sich auf zwei Fragen: Wie unterscheiden sich die Eignungsscores der beiden Bewerbergruppen? Und welche Entscheidungsgrenzen sind unter dem Gesichtspunkt der Fairness vertretbar?",
     "shortVersionNote": "Diese Website ist die Kurzfassung der vollständigen Lernaktivität. Sie enthält die beiden interaktiven Kapitel zu den Bewerbergruppen und den fairen Entscheidungsgrenzen.",
-    "authorsTitle": "Autorinnen und Autoren",
-    "author1": "Sarah Schönbrodt – Universität Salzburg, Österreich",
-    "author2": "Steffen Schneider – KI macht Schule, Tübingen, Deutschland",
-    "author3": "Susanne Podworny – Universität Paderborn, Deutschland",
-    "author4": "Thomas Camminady – KI macht Schule, Tübingen, Deutschland",
-    "fundingTitle": "Förderung",
-    "fundingText": "Dieses Projekt wird von der Hector Stiftung II gefördert.",
-    "licenseTitle": "Lizenz",
-    "licenseText": "Dieses Lernmodul steht unter der <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener noreferrer\">CC-BY 4.0</a>-Lizenz.",
     "imprintTitle": "Impressum und Offenlegung",
     "imprintText": "<p><strong>Medieninhaberin und Herausgeberin:</strong><br>Dr. Sarah Schönbrodt<br>Wohnort: Salzburg, Österreich</p><p><strong>Kontakt:</strong><br>E-Mail: <a href=\"mailto:sarah.schoenbrodt@plus.ac.at\">sarah.schoenbrodt@plus.ac.at</a></p><p><strong>Offenlegung gemäß § 25 österreichisches Mediengesetz:</strong><br>Diese Website stellt eine interaktive Lernaktivität zu Fairness in der Personalauswahl bereit. Sie dient der Forschung sowie der Vermittlung mathematischer und wissenschaftlicher Methoden in der Bildung. Das Angebot ist unentgeltlich und nicht kommerziell.</p><p>Die Website ist nicht offiziell der Universität Salzburg zugeordnet.</p>",
     "privacyTitle": "Datenschutz",
     "privacyText": "<p>Diese Seite setzt keine Cookies und kein Tracking. Es werden keine Daten an einen Server übertragen.</p><p>Lokal in deinem Browser gespeichert werden nur die gewählte Sprache (<code>fairness.lang</code>) und deine Notizen (<code>fairness.notes.*</code>). Diese Daten verlassen dein Gerät nicht. Über „Notizen löschen“ kannst du die Notizen jederzeit entfernen; die Sprachwahl bleibt bis zum Löschen der Browserdaten gespeichert.</p><p>Die Seite lädt keine externen Schriftarten oder Analysewerkzeuge.</p>",
     "backToModule": "Zur Startseite",
-    "adaptationNote": "Diese Kurzfassung überträgt die Idee auf die Personalauswahl. Die Studie selbst untersucht Fairness in der Kreditvergabe."
+    "adaptationNote": "Diese Kurzfassung überträgt die Lernaktivität zur Kreditvergabe (Post-Processing, oben) auf die Personalauswahl.",
+    "readingTitle": "Weiterführende Artikel und Lernumgebungen",
+    "readingIntro": "Geordnet danach, wo Fairness ansetzt: beim Anpassen der Entscheidungsgrenzen (Post-Processing) oder beim Messen und Vergleichen von Fairness.",
+    "postprocessingLabel": "Post-Processing · Entscheidungsgrenzen anpassen",
+    "measuresLabel": "Fairnessmaße · messen und vergleichen",
+    "measuresDescription": "Design-Research-Studie zu Fairness im maschinellen Lernen für die Sekundarstufe: Fairnessdefinitionen und -maße, algorithmische Interventionsstrategien und erste Ideen für eine Lehr-Lern-Umgebung, die technische und ethische Perspektiven verbindet.",
+    "measuresCitation": "Müller, C., Bata, K., Frank, M., & Hörter, J. (2026). Fairness in machine learning: A design research study for secondary education. <i>IASE 2025 Satellite Conference – Statistics and Data Science Education in STEAM</i>. IASE Conference Proceedings Series."
   },
   "iconArray": {
     "ariaLabel": "{{group}}: {{total}} Personen – {{tp}} richtig eingeladen, {{fp}} Fehleinladungen, {{fn}} geeignet und nicht eingeladen, {{tn}} ungeeignet und nicht eingeladen.",
