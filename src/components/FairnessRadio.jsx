@@ -4,11 +4,17 @@ import FormLabel from '@mui/material/FormLabel'
 import RadioGroup from '@mui/material/RadioGroup'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import Radio from '@mui/material/Radio'
+import TextField from '@mui/material/TextField'
+import MenuItem from '@mui/material/MenuItem'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import { useTheme } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 
 export function FairnessRadio({ value, onChange, label }) {
   const { t } = useTranslation()
+  const theme = useTheme()
+  const isNarrow = useMediaQuery(theme.breakpoints.down('md'))
 
   const options = [
     {
@@ -42,6 +48,39 @@ export function FairnessRadio({ value, onChange, label }) {
       hint: t('fairThresholds.sameFalsePositiveRatesHint'),
     },
   ]
+
+  // Phones: a dropdown with the chosen option's hint below it instead of six radio rows,
+  // so the sliders and figures are not pushed a whole screen down.
+  if (isNarrow) {
+    const selected = options.find((opt) => opt.key === value)
+    return (
+      <Box>
+        <TextField
+          select
+          fullWidth
+          size="small"
+          label={label ?? t('fairThresholds.strategyTitle')}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+        >
+          {options.map((opt) => (
+            <MenuItem key={opt.key} value={opt.key}>
+              {opt.label}
+            </MenuItem>
+          ))}
+        </TextField>
+        {selected?.hint && (
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            component="p"
+            sx={{ mt: 0.75 }}
+            dangerouslySetInnerHTML={{ __html: selected.hint }}
+          />
+        )}
+      </Box>
+    )
+  }
 
   return (
     <FormControl component="fieldset">

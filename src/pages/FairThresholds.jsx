@@ -23,6 +23,7 @@ import { ClassSummary } from '../components/ClassSummary'
 import { FairnessRadio } from '../components/FairnessRadio'
 import { IconArray } from '../components/IconArray'
 import { TaskList } from '../components/TaskList'
+import { MobileControls } from '../components/MobileControls'
 import { ThresholdSlider } from '../components/ThresholdSlider'
 
 // At 63/63 the company invites 89 people, inside its target of 80–100 (intro text), and
@@ -218,11 +219,22 @@ export default function FairThresholds() {
         </Card>
       </Box>
 
+      {/* Phones: one sticky bar with both sliders and the total; the slider cards and the
+          total banner below are shown from `md` up only. */}
+      <MobileControls
+        groups={groups}
+        totalInvited={totalInvited}
+        totalInTarget={totalInTarget}
+        totalAccuracy={totalAccuracy}
+        lang={lang}
+      />
+
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-          gap: 2.5,
+          // Phones show the two groups side by side as well, so one screen holds both.
+          gridTemplateColumns: '1fr 1fr',
+          gap: { xs: 1, md: 2.5 },
           my: 2,
         }}
       >
@@ -230,6 +242,7 @@ export default function FairThresholds() {
           <Card
             key={`slider-${group.key}`}
             sx={{
+              display: { xs: 'none', md: 'block' },
               borderTop: `3px solid ${group.color}`,
               minWidth: 0,
               // On phones both sliders come first, one below the other, so a coupled
@@ -253,7 +266,7 @@ export default function FairThresholds() {
           </Card>
         ))}
 
-        <Box sx={{ gridColumn: { md: '1 / -1' }, order: { xs: 3, md: 0 }, mt: { xs: 0, md: 3 } }}>
+        <Box sx={{ gridColumn: '1 / -1', order: { xs: 3, md: 0 }, mt: { xs: 0, md: 3 } }}>
           {/* The company's target from the intro: learners must keep the total in view,
               otherwise every strategy can be "fixed" by inviting more or fewer people.
               Teal (the app's primary colour) inside the target, amber outside: no green, which
@@ -265,7 +278,7 @@ export default function FairThresholds() {
               px: 2,
               py: 1.5,
               mb: 3,
-              display: 'flex',
+              display: { xs: 'none', md: 'flex' },
               flexWrap: 'wrap',
               alignItems: 'center',
               columnGap: 1.5,
@@ -341,14 +354,16 @@ export default function FairThresholds() {
             key={`panel-${group.key}`}
             variant="outlined"
             sx={{
-              p: 2,
+              p: { xs: 1, md: 2 },
               minWidth: 0,
               order: { xs: 4 + index, md: 0 },
+              // The dot plot needs the full width on phones; the figures fit side by side.
+              gridColumn: { xs: view === 'dots' ? '1 / -1' : 'auto', md: 'auto' },
             }}
           >
             <Typography
               variant="subtitle1"
-              sx={{ color: group.color, fontWeight: 700, mb: 1.5 }}
+              sx={{ color: group.color, fontWeight: 700, mb: { xs: 0.5, md: 1.5 } }}
             >
               {group.label}
             </Typography>
@@ -376,24 +391,6 @@ export default function FairThresholds() {
           </Paper>
         ))}
       </Box>
-
-
-
-      {/* A short closing so the page does not end on an open task: the key insight of the
-          activity, for learners working without a teacher. */}
-      <Paper
-        variant="outlined"
-        sx={{ p: 2.5, my: 3, bgcolor: (theme) => alpha(theme.palette.primary.main, 0.06) }}
-      >
-        <Typography variant="h6" gutterBottom>
-          {t('fairThresholds.closingTitle')}
-        </Typography>
-        {['closing1', 'closing2', 'closing3'].map((key) => (
-          <Typography key={key} variant="body1" paragraph sx={{ mb: 1 }}>
-            {t(`fairThresholds.${key}`)}
-          </Typography>
-        ))}
-      </Paper>
     </Box>
   )
 }

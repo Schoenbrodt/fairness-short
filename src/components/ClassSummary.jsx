@@ -44,13 +44,14 @@ export function ClassSummary({ metrics, color, lang }) {
         sx={{
           fontWeight: 700,
           lineHeight: 1.2,
+          fontSize: { xs: '1rem', md: '1.25rem' },
           color: isError && value > 0 ? 'error.main' : 'text.primary',
         }}
       >
         {value}
       </Typography>
       {note && (
-        <Typography variant="caption" color="text.secondary">
+        <Typography variant="caption" color="text.secondary" sx={{ fontSize: { xs: '0.65rem', md: '0.75rem' } }}>
           {note}
         </Typography>
       )}
@@ -58,47 +59,64 @@ export function ClassSummary({ metrics, color, lang }) {
   )
 
   const head = (text) => (
-    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+    <Typography
+      variant="caption"
+      color="text.secondary"
+      sx={{ fontWeight: 600, fontSize: { xs: '0.65rem', md: '0.75rem' } }}
+    >
       {text}
     </Typography>
   )
 
+  const rowHead = (text) => <Box sx={{ display: { xs: 'none', md: 'block' } }}>{head(text)}</Box>
+
   return (
-    <Box sx={{ mt: 2 }}>
+    <Box sx={{ mt: { xs: 1, md: 2 } }}>
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: 'auto 1fr 1fr',
-          columnGap: 2,
-          rowGap: 1,
+          // Phones: no row-label column (the swatches carry suitable/unsuitable), so the table fits
+          // into half a screen width.
+          gridTemplateColumns: { xs: '1fr 1fr', md: 'auto 1fr 1fr' },
+          '& > *': { minWidth: 0 },
+          columnGap: { xs: 0.75, md: 2 },
+          rowGap: { xs: 0.5, md: 1 },
           alignItems: 'center',
         }}
       >
-        <span />
+        <Box component="span" sx={{ display: { xs: 'none', md: 'block' } }} />
         {head(t('summary.invited'))}
         {head(t('summary.notInvited'))}
 
-        {head(t('summary.suitable'))}
+        {rowHead(t('summary.suitable'))}
         {cell('tp', tp)}
         {cell('fn', fn, { isError: true })}
 
-        {head(t('summary.unsuitable'))}
+        {rowHead(t('summary.unsuitable'))}
         {cell('fp', fp, { isError: true, note: t('summary.falseHires') })}
         {cell('tn', tn)}
 
         <Box sx={{ gridColumn: '1 / -1', borderTop: 1, borderColor: 'divider' }} />
 
-        {head(t('summary.total'))}
-        <Typography variant="h6" component="span" sx={{ fontWeight: 700, lineHeight: 1.2 }}>
+        {rowHead(t('summary.total'))}
+        <Typography
+          variant="h6"
+          component="span"
+          sx={{ fontWeight: 700, lineHeight: 1.2, fontSize: { xs: '1rem', md: '1.25rem' } }}
+        >
           {tp + fp}
         </Typography>
-        <Typography variant="h6" component="span" sx={{ lineHeight: 1.2, color: 'text.secondary' }}>
+        <Typography
+          variant="h6"
+          component="span"
+          sx={{ lineHeight: 1.2, color: 'text.secondary', fontSize: { xs: '1rem', md: '1.25rem' } }}
+        >
           {fn + tn}
         </Typography>
       </Box>
-      <Typography variant="body2" sx={{ mt: 1.5 }}>
+      <Typography variant="body2" sx={{ mt: { xs: 1, md: 1.5 }, fontSize: { xs: '0.75rem', md: '0.875rem' } }}>
         {t('summary.accuracy')}: <strong>{formatPercent(accuracy, lang)}</strong>{' '}
-        <Box component="span" sx={{ color: 'text.secondary' }}>
+        <Box component="span" sx={{ color: 'text.secondary', display: { xs: 'none', md: 'inline' } }}>
           ({t('summary.accuracyHint')})
         </Box>
       </Typography>

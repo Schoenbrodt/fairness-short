@@ -8,13 +8,14 @@ import { countClasses, layoutIcons } from '../utils/classify'
 import { UNSUITABLE_COLOR } from '../palette'
 
 const WIDE_COLUMNS = 20
-const NARROW_COLUMNS = 12
+// Below `md` the two groups sit side by side, so each array gets half a phone's width.
+const NARROW_COLUMNS = 10
 const CELL = 24
 const ICON = 20
 // Vertical gap between the suitable block and the unsuitable block.
 const BLOCK_GAP = CELL / 2
 // Height of the small caption above each block („100 geeignete“ / „100 ungeeignete“).
-const LABEL = 18
+const LABEL_WIDE = 18
 
 /**
  * One figure per application in two fixed blocks: suitable applications on top
@@ -35,8 +36,11 @@ const LABEL = 18
 export function IconArray({ rows, threshold, color, groupLabel }) {
   const { t } = useTranslation()
   const theme = useTheme()
-  const isNarrow = useMediaQuery(theme.breakpoints.down('sm'))
+  const isNarrow = useMediaQuery(theme.breakpoints.down('md'))
   const columns = isNarrow ? NARROW_COLUMNS : WIDE_COLUMNS
+  // The narrow array is drawn smaller, so its captions get bigger viewBox units to stay legible.
+  const LABEL = isNarrow ? 26 : LABEL_WIDE
+  const captionSize = isNarrow ? 19 : 12
   const rawId = useId()
   const symbolId = `person-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
 
@@ -97,8 +101,8 @@ export function IconArray({ rows, threshold, color, groupLabel }) {
           <text
             key={caption.text}
             x={(CELL - ICON) / 2}
-            y={caption.y - 5}
-            fontSize="12"
+            y={caption.y - (isNarrow ? 7 : 5)}
+            fontSize={captionSize}
             fontWeight="600"
             fill="#666"
             fontFamily="inherit"

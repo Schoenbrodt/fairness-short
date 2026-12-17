@@ -5,6 +5,9 @@ import AlertTitle from '@mui/material/AlertTitle'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
+import Collapse from '@mui/material/Collapse'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import { useTheme } from '@mui/material/styles'
 import EditNoteIcon from '@mui/icons-material/EditNote'
 import { Notes, NotesActions, hasNote } from './Notes'
 
@@ -17,10 +20,23 @@ import { Notes, NotesActions, hasNote } from './Notes'
 export function TaskList({ items, noteId, legacyNoteIds = [], rows = 6 }) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(() => hasNote(noteId, legacyNoteIds))
+  // Phones: the tasks start folded to their title, so the controls come into view at once.
+  const theme = useTheme()
+  const isNarrow = useMediaQuery(theme.breakpoints.down('md'))
+  const [showTasks, setShowTasks] = useState(false)
+  const expanded = !isNarrow || showTasks
 
   return (
     <Alert severity="info" icon={false} sx={{ my: 2.5, '& .MuiAlert-message': { width: '100%' } }}>
-      <AlertTitle>{t('common.tasks')}</AlertTitle>
+      <AlertTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: expanded ? 1 : 0 }}>
+        {t('common.tasks')}
+        {isNarrow && (
+          <Button size="small" onClick={() => setShowTasks((v) => !v)} sx={{ minWidth: 0 }}>
+            {showTasks ? t('notes.hideTasks') : t('notes.showTasks')}
+          </Button>
+        )}
+      </AlertTitle>
+      <Collapse in={expanded}>
       <Box component="ol" sx={{ listStyle: 'none', p: 0, m: 0 }}>
         {items.map((item, index) => (
           <Typography component="li" variant="body2" key={item.label} sx={{ mb: 1 }}>
@@ -47,6 +63,7 @@ export function TaskList({ items, noteId, legacyNoteIds = [], rows = 6 }) {
           {t('notes.open')}
         </Button>
       )}
+      </Collapse>
     </Alert>
   )
 }

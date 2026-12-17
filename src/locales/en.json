@@ -75,11 +75,7 @@
     "task2": "Which thresholds do you choose if 80–100 people in total are to be invited? Explain in a few sentences.",
     "task3Label": "Evaluate",
     "task3": "Is your choice fair? Who benefits, and who is disadvantaged: suitable women, suitable men or the company?",
-    "accuracyLimitHint": "Also, women reach at most {{women}} accuracy, men up to {{men}}: a higher accuracy for men cannot be matched for women.",
-    "closingTitle": "Food for thought",
-    "closing1": "Every strategy is fair from one perspective – and shifts the disadvantage to another group: suitable women, suitable men or the company.",
-    "closing2": "Not everything is possible at once: with 80–100 invitations, equal true positive rates and equal false positive rates cannot both be reached, because the score separates women less well.",
-    "closing3": "Which measure should be equal is therefore a value judgement, not a calculation."
+    "accuracyLimitHint": "Also, women reach at most {{women}} accuracy, men up to {{men}}: a higher accuracy for men cannot be matched for women."
   },
   "about": {
     "title": "About This Learning Activity",
@@ -130,6 +126,8 @@
     "clear": "Clear notes",
     "confirmClear": "Delete all notes on this device?",
     "printHint": "Printing includes the current charts and your notes.",
-    "open": "Take notes in the app"
+    "open": "Take notes in the app",
+    "showTasks": "Show ▾",
+    "hideTasks": "Hide ▴"
   }
 }

@@ -26,13 +26,13 @@ automated hiring. It keeps two pages of the larger app:
    (`START_THRESHOLD`), inside the company's target of 80–100 invitations in total, which the
    intro states and the page shows above the view switch (teal, the primary colour, with a
    tick inside the target, amber with a warning sign outside; never green, which is the women's
-   colour; this colours the company goal, never a fairness metric). The page ends with a short
-   „Zum Weiterdenken“ box after task 3. Wording: „Person“/„applicant“ for people (figures, dots,
+   colour; this colours the company goal, never a fairness metric). There is no closing box; the
+   insight is left to the discussion. Wording: „Person“/„applicant“ for people (figures, dots,
    counts), „Bewerbung“/„application“ only for what the model scores; „Entscheidungsgrenze“ in
    labels, „Grenze“ in running text (defined on page 1). Page order: title, the rule as one line (page 1 tells the story; do
    not repeat it), task box, strategy card
    (each option carries a plain-language hint, e.g. „Gleiche Positivraten“ = equally many
-   invitations), slider cards, total banner, icon array / dot plots, closing box. Keep the strategy above the sliders: it decides how they behave. The page shows
+   invitations), slider cards, total banner, icon array / dot plots. Keep the strategy above the sliders: it decides how they behave. The page shows
    absolute counts on purpose; the rates remain the targets of the „Gleiche …“ strategies. Both sliders stay movable: under a
    “same …” strategy the slider the learner moves drives the other group, so neither group is
    subordinate (do not re-disable the women's slider). Below the cards a
@@ -94,10 +94,9 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   unmount the sliders or the metrics, and the choice is deliberately not persisted
   (`localStorage` holds only the language and the notes). The toggle carries `no-print`, so a
   printout shows the active view. Sliders and panels live in one CSS grid: from `md` up the DOM
-  order applies (sliders side by side, switch, panels side by side), below `md` the grid `order`
-  puts both sliders first (`1 + index`), then the total and the switch (`3`), then the panels
-  (`4 + index`), so on a phone a coupled strategy visibly moves the other slider. Keep these
-  numbers in sync when adding a group.
+  order applies (sliders side by side, switch, panels side by side), below `md` the slider cards
+  and the total banner are hidden in favour of the sticky `MobileControls` bar, and the panels
+  sit side by side (see Phone layout).
 - `src/components/MirroredDotPlot.jsx` — the only dot plot, used on both pages so they look
   the same: suitable dots stacked above the axis, unsuitable below, same x domain (`[20, 90]`)
   and y scale for both groups. On the data page the groups sit one below the other in one card
@@ -116,7 +115,7 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   Keep this module free of React and i18n, and use it instead of inline hex values.
 - `src/components/IconArray.jsx` — one SVG with a `<symbol>` reused 200 times per group, so no
   `ResizeObserver` is needed; the fixed `viewBox` scales with the container. The grid has 20
-  columns on desktop and 12 below the `sm` breakpoint, so phones get bigger figures. Figures are
+  columns on desktop and 10 below `md`, where the two groups sit side by side. Figures are
   grouped into two fixed blocks: suitable (TP, then FN) on top and unsuitable (FP, then TN)
   below, starting on a fresh row after a half-cell gap (`layoutIcons` in `utils/classify.js`). The
   block sizes do not depend on the threshold, so an unsuitable invitation fills a grey figure in
@@ -146,6 +145,15 @@ The dev server deliberately uses **5174**; the CAMMP workshops app uses 5173. Do
   hardcode `lng`; keep `<html lang>` and `document.title` in sync.
 - `public/data/distribution.csv` — the only dataset. Keep the CSV schema stable. Scores lie on
   the grid `i * (100 / 99)`; the women's unsuitable scores were shifted up by 16 grid steps.
+
+## Phone layout (below `md`)
+
+The thresholds page switches to a phone layout so learners can work on one screen: the tasks
+start folded („Anzeigen ▾“), the strategy is a dropdown with the chosen option's hint, and
+`MobileControls` replaces the slider cards and the total banner with one sticky bar (both
+sliders, total, overall accuracy) at the top of the screen. The two groups' panels sit side by
+side (icon array with 10 columns, `ClassSummary` without its row-label column); the dot view
+takes the full width. From `md` up nothing changes.
 
 ## Data and text conventions
 
